@@ -9,6 +9,7 @@ import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { LookHold } from "./apply.tsx";
 import "./fonts.css";
 import "./frame.css";
+import "./mark.css";
 import { messages } from "./messages.ts";
 import { lookPlugin } from "./plugin.ts";
 import { HATCHWAY_SECTION, LookSettings } from "./settings.tsx";

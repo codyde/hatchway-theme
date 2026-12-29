@@ -150,95 +150,9 @@
 	}
 }
 
-/*
- * The Hatchway lockup at the start screen's top left, 22px high: the brand kit's mark and wordmark with the hatch in
- * the theme's colour. Paper on dark, ink on light. It shows whenever a theme is set, with or without a scene.
- */
-
-:root[data-hatchway-theme="blue-hour"] {
-	--hatchway-lockup: url("./brand/lockup-blue-hour-paper.svg");
-}
-:root[data-hatchway-theme="ember"] {
-	--hatchway-lockup: url("./brand/lockup-ember-paper.svg");
-}
-:root[data-hatchway-theme="frost"] {
-	--hatchway-lockup: url("./brand/lockup-frost-paper.svg");
-}
-:root[data-hatchway-theme="periapsis"] {
-	--hatchway-lockup: url("./brand/lockup-periapsis-paper.svg");
-}
-:root[data-hatchway-theme="stillwater"] {
-	--hatchway-lockup: url("./brand/lockup-stillwater-paper.svg");
-}
-:root[data-hatchway-theme="umbra"] {
-	--hatchway-lockup: url("./brand/lockup-umbra-paper.svg");
-}
-:root[data-hatchway-theme="undertow"] {
-	--hatchway-lockup: url("./brand/lockup-undertow-paper.svg");
-}
-
-:root[data-hatchway-theme="blue-hour"][data-color-scheme="dark"] {
-	--hatchway-lockup: url("./brand/lockup-blue-hour-night.svg");
-}
-:root[data-hatchway-theme="ember"][data-color-scheme="dark"] {
-	--hatchway-lockup: url("./brand/lockup-ember-night.svg");
-}
-:root[data-hatchway-theme="frost"][data-color-scheme="dark"] {
-	--hatchway-lockup: url("./brand/lockup-frost-night.svg");
-}
-:root[data-hatchway-theme="periapsis"][data-color-scheme="dark"] {
-	--hatchway-lockup: url("./brand/lockup-periapsis-night.svg");
-}
-:root[data-hatchway-theme="stillwater"][data-color-scheme="dark"] {
-	--hatchway-lockup: url("./brand/lockup-stillwater-night.svg");
-}
-:root[data-hatchway-theme="umbra"][data-color-scheme="dark"] {
-	--hatchway-lockup: url("./brand/lockup-umbra-night.svg");
-}
-:root[data-hatchway-theme="undertow"][data-color-scheme="dark"] {
-	--hatchway-lockup: url("./brand/lockup-undertow-night.svg");
-}
-
-@media (prefers-color-scheme: dark) {
-	:root[data-hatchway-theme="blue-hour"]:not([data-color-scheme]) {
-		--hatchway-lockup: url("./brand/lockup-blue-hour-night.svg");
-	}
-	:root[data-hatchway-theme="ember"]:not([data-color-scheme]) {
-		--hatchway-lockup: url("./brand/lockup-ember-night.svg");
-	}
-	:root[data-hatchway-theme="frost"]:not([data-color-scheme]) {
-		--hatchway-lockup: url("./brand/lockup-frost-night.svg");
-	}
-	:root[data-hatchway-theme="periapsis"]:not([data-color-scheme]) {
-		--hatchway-lockup: url("./brand/lockup-periapsis-night.svg");
-	}
-	:root[data-hatchway-theme="stillwater"]:not([data-color-scheme]) {
-		--hatchway-lockup: url("./brand/lockup-stillwater-night.svg");
-	}
-	:root[data-hatchway-theme="umbra"]:not([data-color-scheme]) {
-		--hatchway-lockup: url("./brand/lockup-umbra-night.svg");
-	}
-	:root[data-hatchway-theme="undertow"]:not([data-color-scheme]) {
-		--hatchway-lockup: url("./brand/lockup-undertow-night.svg");
-	}
-}
-
-:root[data-hatchway-theme] [data-coding-start] {
-	position: relative;
-}
-
-:root[data-hatchway-theme] [data-coding-start]::before {
-	content: "";
-	position: absolute;
-	inset-block-start: var(--semantic-dimension-space-padding-x-large);
-	inset-inline-start: var(--semantic-dimension-space-padding-x-large);
-	inline-size: calc(22px * 6059 / 1320);
-	block-size: 22px;
-	background-image: var(--hatchway-lockup, none);
-	background-position: left center;
-	background-repeat: no-repeat;
-	background-size: contain;
-	pointer-events: none;
+/* Pi Roam's tour invitation has no place on Hatchway's start screen; Home still offers the tour. */
+:root[data-hatchway-theme] [data-coding-start] [data-onboarding-show-around] {
+	display: none;
 }
 
 /* The start composer's field: Pi Roam's canvas face, opaque, with a clear border over any scene. */
@@ -258,9 +172,4 @@
 /* The empty title row above the start screen takes the scene's sky, so no strip of canvas shows over it. */
 :root[data-hatchway-scene] [data-coding-app="desktop"] main:has([data-coding-start]) {
 	background-color: var(--hatchway-scene-bg);
-}
-
-/* A phone has no clean room for the lockup beside Pi's own mark. */
-:root[data-hatchway-theme] [data-coding-app="phone"] [data-coding-start]::before {
-	content: none;
 }

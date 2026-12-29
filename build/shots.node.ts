@@ -1,7 +1,7 @@
 // Node side of look/test/shots.test.tsx (a `.node.ts` file, so the component test's page calls these functions here).
 // It opens real Pi Roam pages with the look plugin in a real browser and saves PNG screenshots of the start screen, a
 // document page and the Hatchway settings section, for the themes and schemes named in the environment, at 1440x900
-// and a phone's 390x844. It also checks the layout numerically: the lockup clear of Pi's controls, the composer inside
+// and a phone's 390x844. It also checks the layout numerically: the mark is Hatchway's, the composer inside
 // the viewport.
 
 import { mkdir, writeFile } from "node:fs/promises";
@@ -49,7 +49,8 @@ export type ShotResult = {
 type Geometry = {
 	readonly viewport: { readonly width: number; readonly height: number };
 	readonly start: Rect;
-	readonly lockup: (Rect & { readonly height: number; readonly width: number; readonly background: string }) | null;
+	readonly mark: string;
+	readonly tour: boolean;
 	readonly composer: Rect | null;
 	readonly field: Rect | null;
 	readonly heading: Rect | null;
@@ -88,9 +89,6 @@ function settings(): { folder: string; themes: readonly PaletteId[]; schemes: re
 	}
 	return { folder: resolve(folder), themes, schemes };
 }
-
-const overlap = (a: Rect, b: Rect): boolean =>
-	a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
 
 const inside = (inner: Rect, outer: Rect): boolean =>
 	inner.left >= outer.left - 0.5 &&
@@ -157,19 +155,8 @@ function measure(page: Awaited<ReturnType<typeof openPage>>): Promise<Geometry |
 		const start = document.querySelector("[data-coding-start]");
 		if (start === null) return null;
 		const startRect = start.getBoundingClientRect();
-		const before = getComputedStyle(start, "::before");
-		const number = (value) => Number.parseFloat(value) || 0;
-		const lockup = before.content === "none" || before.content === "normal" || before.content === ""
-			? null
-			: {
-				left: startRect.left + number(before.left),
-				top: startRect.top + number(before.top),
-				right: startRect.left + number(before.left) + number(before.width),
-				bottom: startRect.top + number(before.top) + number(before.height),
-				width: number(before.width),
-				height: number(before.height),
-				background: before.backgroundImage,
-			};
+		const mark = start.querySelector('svg[viewBox="0 0 4 4"]');
+		const tour = document.querySelector("[data-onboarding-show-around]");
 		const composer = document.querySelector("[data-coding-start-composer]");
 		const field = document.querySelector("[data-composer-field]");
 		const heading = document.querySelector("[data-coding-start] h2");
@@ -181,7 +168,8 @@ function measure(page: Awaited<ReturnType<typeof openPage>>): Promise<Geometry |
 		return {
 			viewport: { width: innerWidth, height: innerHeight },
 			start: rect(startRect),
-			lockup,
+			mark: mark === null ? "" : getComputedStyle(mark).backgroundImage,
+			tour: tour !== null && getComputedStyle(tour).display !== "none",
 			composer: composer === null ? null : rect(composer.getBoundingClientRect()),
 			field: field === null ? null : rect(field.getBoundingClientRect()),
 			heading: heading === null ? null : rect(heading.getBoundingClientRect()),
@@ -267,32 +255,8 @@ export async function captureShots(): Promise<ShotResult | null> {
 					}
 					const label = `start ${theme} ${scheme} ${viewport.name}`;
 					records.push({ page: "start", theme, scheme, size: viewport.name, ...geometry });
-					if (viewport.phone) {
-						if (geometry.lockup !== null) failures.push(`${label}: a lockup, where a phone has no room for it`);
-					} else if (geometry.lockup === null) {
-						failures.push(`${label}: no lockup`);
-					} else {
-						const lockup = geometry.lockup;
-						if (lockup.height < 21.5 || lockup.height > 22.5)
-							failures.push(`${label}: lockup ${lockup.height}px high, not 22px`);
-						if (!lockup.background.includes("lockup-"))
-							failures.push(`${label}: lockup has no image: ${lockup.background}`);
-						for (const control of geometry.controls) {
-							if (overlap(lockup, control))
-								failures.push(
-									`${label}: lockup overlaps ${control.what} (${JSON.stringify(lockup)} vs ${JSON.stringify(control)})`,
-								);
-						}
-						if (
-							!inside(lockup, {
-								left: 0,
-								top: 0,
-								right: geometry.viewport.width,
-								bottom: geometry.viewport.height,
-							})
-						)
-							failures.push(`${label}: lockup outside the viewport: ${JSON.stringify(lockup)}`);
-					}
+					if (!geometry.mark.includes("/mark-")) failures.push(`${label}: no Hatchway mark: ${geometry.mark}`);
+					if (geometry.tour) failures.push(`${label}: Show me around shows`);
 					if (!geometry.scene.includes("url(")) failures.push(`${label}: no scene background`);
 					if (geometry.composer === null) failures.push(`${label}: no composer`);
 					else if (

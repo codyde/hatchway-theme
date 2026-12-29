@@ -7,8 +7,6 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
-import lockupNight from "../brand/lockup-stillwater-night.svg?url";
-import lockupPaper from "../brand/lockup-stillwater-paper.svg?url";
 import darkStillwater from "../scenes/dark/stillwater.webp?url";
 import darkStillwater2880 from "../scenes/dark/stillwater-2880.webp?url";
 import frostLight from "../scenes/light/frost.webp?url";
@@ -196,32 +194,7 @@ it("draws no background and asks for no scene without the look's attributes", as
 	const style = getComputedStyle(el);
 	assert.equal(style.backgroundImage, "none", "no background from the plugin");
 	assert.equal(style.backgroundColor, "rgba(0, 0, 0, 0)", "no background colour from the plugin");
-	assert.equal(getComputedStyle(el, "::before").content, "none", "no lockup without a theme");
 	assert.deepEqual(sceneRequests(), [], "no scene image is requested");
-});
-
-it("keeps the lockup whenever a theme is set, even with no scene", async () => {
-	const { el, frames } = await startScreen({
-		scheme: "dark",
-		attrs: { "data-hatchway-theme": "stillwater", "data-color-scheme": "dark" },
-	});
-	await frames();
-	assert.equal(getComputedStyle(el).backgroundImage, "none", "no scene without a scene attribute");
-	const lockup = getComputedStyle(el, "::before");
-	assert.equal(lockup.content, '""', "the lockup's pseudo-element exists");
-	assert.ok(lockup.backgroundImage.includes(lockupNight), `the dark lockup: ${lockup.backgroundImage}`);
-	assert.equal(lockup.height, "22px", "22px high");
-	assert.equal(lockup.position, "absolute", "placed at the screen's top left");
-});
-
-it("uses the paper lockup under a light scheme", async () => {
-	const { el, frames } = await startScreen({
-		scheme: "dark",
-		attrs: { "data-hatchway-theme": "stillwater", "data-color-scheme": "light" },
-	});
-	await frames();
-	const lockup = getComputedStyle(el, "::before");
-	assert.ok(lockup.backgroundImage.includes(lockupPaper), `the light lockup: ${lockup.backgroundImage}`);
 });
 
 it("gives the composer field the opaque canvas face and a clear border", async () => {

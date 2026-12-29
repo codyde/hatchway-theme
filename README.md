@@ -3,6 +3,9 @@
 Hatchway's typefaces, seven Passage colour themes and start screen scenes for Pi Roam, in light and dark. Pi Roam's
 own look stays one choice away.
 
+Hatchway's mark stands where Pi's does (the sidebar, the title bar, the start screen), and the start screen leaves out
+the **Show me around** invitation; Home still has the tour.
+
 ## Where the settings are
 
 Open your account at the end of the title bar and choose **Hatchway** under Your preferences, or run **Hatchway
