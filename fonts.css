@@ -1,1 +1,75 @@
-/* fonts.css: to be written. */
+/* Hatchway's typefaces. Only the [data-hatchway-type] rule below names these families, so browsers fetch no font file
+ * while the attribute is absent (Pi Roam's own look). */
+
+@font-face {
+	font-family: "Hatchway Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/HatchwaySans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Hatchway Sans";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("./fonts/HatchwaySans-Medium.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Hatchway Sans";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("./fonts/HatchwaySans-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Hatchway Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("./fonts/HatchwaySans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Hatchway Mono II";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/HatchwayMonoII-Regular.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Hatchway Mono II";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/HatchwayMonoII-Italic.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Hatchway Mono II";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("./fonts/HatchwayMonoII-Bold.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "Hatchway Mono II";
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+	src: url("./fonts/HatchwayMonoII-BoldItalic.ttf") format("truetype");
+}
+
+:root:root[data-hatchway-type] {
+	--semantic-font-family-ui:
+		"Hatchway Sans", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+	--semantic-font-family-prose: "Hatchway Sans", Georgia, "Times New Roman", serif;
+	--semantic-font-family-code: "Hatchway Mono II", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+	/* Hatchway Sans has no italic cut; let the browser synthesise oblique for emphasis (and weight outside 400-700). */
+	font-synthesis: weight style;
+}

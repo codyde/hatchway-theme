@@ -1,0 +1,7 @@
+## [0.1.0]
+
+### Added
+
+- Hatchway's seven Passage themes, start screen scenes and typefaces for Pi Roam, in light and dark.
+- Hatchway settings in the person's own settings and the "Hatchway settings" command.
+- The look drawn from the first frame, with Pi Roam's own look one pick away.

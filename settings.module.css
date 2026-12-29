@@ -1,0 +1,145 @@
+/*
+ * The Hatchway section of the person's own settings (settings.tsx): a medium content column, like the modal route's
+ * other sections, with an intro line, a gallery of theme cards whose previews keep their 16:10 shape, and the kit's
+ * rows below it. Elanor's tokens only, so it looks right under Pi Roam's own look too.
+ */
+.settings {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	max-inline-size: var(--semantic-dimension-size-max-width-content-medium);
+	padding-block-start: var(--semantic-dimension-space-padding-medium);
+}
+
+.intro {
+	margin: 0;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.heading {
+	margin: 0;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+/* The cards flow in as many columns as fit, from one on a narrow phone to several on a wide desktop. */
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-inline: var(--semantic-dimension-space-padding-small);
+}
+
+/* Elanor's radio root brings its own small dot and fixed size; a card is a whole tile instead. */
+.card.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	inline-size: auto;
+	block-size: auto;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+	cursor: pointer;
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+}
+
+.card.card::before {
+	display: none;
+	content: none;
+}
+
+.card.card:hover {
+	border-color: var(--semantic-color-border-primary);
+}
+
+/* Chosen: a stronger edge and the check badge, not colour alone. */
+.card.card[data-checked] {
+	border-color: var(--semantic-color-border-primary);
+	box-shadow: 0 0 0 var(--semantic-dimension-border-width-default) var(--semantic-color-border-primary);
+}
+
+.card.card:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-halo));
+}
+
+.preview {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.thumb {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+/* Pi Roam's card has no scene: a plain neutral tile with the Pi mark. */
+.neutral {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 100%;
+	block-size: 100%;
+	background: var(--semantic-color-background-surface);
+}
+
+.name {
+	overflow: hidden;
+	padding-inline: var(--semantic-dimension-space-padding-xxx-small);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.card[data-checked] .name {
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+/* The check badge over the preview's corner; hidden until chosen, kept out of the accessible name. */
+.check {
+	position: absolute;
+	inset-block-start: var(--semantic-dimension-space-padding-x-small);
+	inset-inline-end: var(--semantic-dimension-space-padding-x-small);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--semantic-dimension-size-small);
+	block-size: var(--semantic-dimension-size-small);
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-primary);
+	color: var(--semantic-color-icon-on-primary-fill);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.card[data-checked] .check {
+	opacity: 1;
+}
+
+@media (max-width: 22rem) {
+	.gallery {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

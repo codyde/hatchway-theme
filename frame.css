@@ -1,0 +1,7 @@
+/*
+ * frame.css: Hatchway's window. The sidebar is the well, a step behind the face the work sits on, as in Hatchway
+ * Desktop. Pi Roam draws both on the canvas, so this one part needs a rule of its own beside the tokens.
+ */
+:root[data-hatchway-theme] :is([data-coding-sidebar], [data-coding-drawer-kept]) {
+	background-color: var(--semantic-color-background-surface);
+}

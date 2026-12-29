@@ -1,1 +1,266 @@
-/* start.css: to be written. */
+/*
+ * start.css: the Hatchway look on Pi Roam's start screen.
+ *
+ * Every rule sits below one of the look's attributes on `:root` (`data-hatchway-theme`, `data-hatchway-scene`,
+ * `data-hatchway-type`), so Pi Roam's own look stays untouched without one.
+ *
+ * The scene is drawn behind `[data-coding-start]`, anchored bottom centre and covered, so the horizon stays at the
+ * bottom. Light is the default; dark follows `:root[data-color-scheme="dark"]` or, with no attribute, the device's
+ * `prefers-color-scheme`. Only the matching image is in a computed `background-image`, so just one is downloaded.
+ * Each image sits on the flat colour of its top edge, sampled from the scene files (2880 and 1920 alike).
+ */
+
+:root[data-hatchway-scene="blue-hour"] {
+	--hatchway-scene-1x: url("./scenes/light/blue-hour.webp");
+	--hatchway-scene-2x: url("./scenes/light/blue-hour-2880.webp");
+	--hatchway-scene-bg: #f0f6fe;
+}
+:root[data-hatchway-scene="ember"] {
+	--hatchway-scene-1x: url("./scenes/light/ember.webp");
+	--hatchway-scene-2x: url("./scenes/light/ember-2880.webp");
+	--hatchway-scene-bg: #fcf8f5;
+}
+:root[data-hatchway-scene="frost"] {
+	--hatchway-scene-1x: url("./scenes/light/frost.webp");
+	--hatchway-scene-2x: url("./scenes/light/frost-2880.webp");
+	--hatchway-scene-bg: #fefefe;
+}
+:root[data-hatchway-scene="periapsis"] {
+	--hatchway-scene-1x: url("./scenes/light/periapsis.webp");
+	--hatchway-scene-2x: url("./scenes/light/periapsis-2880.webp");
+	--hatchway-scene-bg: #fcfbfe;
+}
+:root[data-hatchway-scene="stillwater"] {
+	--hatchway-scene-1x: url("./scenes/light/stillwater.webp");
+	--hatchway-scene-2x: url("./scenes/light/stillwater-2880.webp");
+	--hatchway-scene-bg: #fdfbf7;
+}
+:root[data-hatchway-scene="umbra"] {
+	--hatchway-scene-1x: url("./scenes/light/umbra.webp");
+	--hatchway-scene-2x: url("./scenes/light/umbra-2880.webp");
+	--hatchway-scene-bg: #fefefe;
+}
+:root[data-hatchway-scene="undertow"] {
+	--hatchway-scene-1x: url("./scenes/light/undertow.webp");
+	--hatchway-scene-2x: url("./scenes/light/undertow-2880.webp");
+	--hatchway-scene-bg: #f7fefc;
+}
+
+:root[data-hatchway-scene="blue-hour"][data-color-scheme="dark"] {
+	--hatchway-scene-1x: url("./scenes/dark/blue-hour.webp");
+	--hatchway-scene-2x: url("./scenes/dark/blue-hour-2880.webp");
+	--hatchway-scene-bg: #010206;
+}
+:root[data-hatchway-scene="ember"][data-color-scheme="dark"] {
+	--hatchway-scene-1x: url("./scenes/dark/ember.webp");
+	--hatchway-scene-2x: url("./scenes/dark/ember-2880.webp");
+	--hatchway-scene-bg: #000000;
+}
+:root[data-hatchway-scene="frost"][data-color-scheme="dark"] {
+	--hatchway-scene-1x: url("./scenes/dark/frost.webp");
+	--hatchway-scene-2x: url("./scenes/dark/frost-2880.webp");
+	--hatchway-scene-bg: #020408;
+}
+:root[data-hatchway-scene="periapsis"][data-color-scheme="dark"] {
+	--hatchway-scene-1x: url("./scenes/dark/periapsis.webp");
+	--hatchway-scene-2x: url("./scenes/dark/periapsis-2880.webp");
+	--hatchway-scene-bg: #000002;
+}
+:root[data-hatchway-scene="stillwater"][data-color-scheme="dark"] {
+	--hatchway-scene-1x: url("./scenes/dark/stillwater.webp");
+	--hatchway-scene-2x: url("./scenes/dark/stillwater-2880.webp");
+	--hatchway-scene-bg: #000000;
+}
+:root[data-hatchway-scene="umbra"][data-color-scheme="dark"] {
+	--hatchway-scene-1x: url("./scenes/dark/umbra.webp");
+	--hatchway-scene-2x: url("./scenes/dark/umbra-2880.webp");
+	--hatchway-scene-bg: #000000;
+}
+:root[data-hatchway-scene="undertow"][data-color-scheme="dark"] {
+	--hatchway-scene-1x: url("./scenes/dark/undertow.webp");
+	--hatchway-scene-2x: url("./scenes/dark/undertow-2880.webp");
+	--hatchway-scene-bg: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root[data-hatchway-scene="blue-hour"]:not([data-color-scheme]) {
+		--hatchway-scene-1x: url("./scenes/dark/blue-hour.webp");
+		--hatchway-scene-2x: url("./scenes/dark/blue-hour-2880.webp");
+		--hatchway-scene-bg: #010206;
+	}
+	:root[data-hatchway-scene="ember"]:not([data-color-scheme]) {
+		--hatchway-scene-1x: url("./scenes/dark/ember.webp");
+		--hatchway-scene-2x: url("./scenes/dark/ember-2880.webp");
+		--hatchway-scene-bg: #000000;
+	}
+	:root[data-hatchway-scene="frost"]:not([data-color-scheme]) {
+		--hatchway-scene-1x: url("./scenes/dark/frost.webp");
+		--hatchway-scene-2x: url("./scenes/dark/frost-2880.webp");
+		--hatchway-scene-bg: #020408;
+	}
+	:root[data-hatchway-scene="periapsis"]:not([data-color-scheme]) {
+		--hatchway-scene-1x: url("./scenes/dark/periapsis.webp");
+		--hatchway-scene-2x: url("./scenes/dark/periapsis-2880.webp");
+		--hatchway-scene-bg: #000002;
+	}
+	:root[data-hatchway-scene="stillwater"]:not([data-color-scheme]) {
+		--hatchway-scene-1x: url("./scenes/dark/stillwater.webp");
+		--hatchway-scene-2x: url("./scenes/dark/stillwater-2880.webp");
+		--hatchway-scene-bg: #000000;
+	}
+	:root[data-hatchway-scene="umbra"]:not([data-color-scheme]) {
+		--hatchway-scene-1x: url("./scenes/dark/umbra.webp");
+		--hatchway-scene-2x: url("./scenes/dark/umbra-2880.webp");
+		--hatchway-scene-bg: #000000;
+	}
+	:root[data-hatchway-scene="undertow"]:not([data-color-scheme]) {
+		--hatchway-scene-1x: url("./scenes/dark/undertow.webp");
+		--hatchway-scene-2x: url("./scenes/dark/undertow-2880.webp");
+		--hatchway-scene-bg: #000000;
+	}
+}
+
+/*
+ * The start screen behind the composer: the scene, with a soft scrim of the scene's own sky behind the heading and
+ * the "Work in…" sentence so they stay readable over any artwork. The sky's colour, not the canvas: graphite over a
+ * black sky shows as a grey haze.
+ */
+:root[data-hatchway-scene] [data-coding-start] {
+	--hatchway-scrim: radial-gradient(
+		ellipse 68% 56% at 50% 44%,
+		color-mix(in srgb, var(--hatchway-scene-bg) 88%, transparent) 0%,
+		color-mix(in srgb, var(--hatchway-scene-bg) 62%, transparent) 52%,
+		transparent 100%
+	);
+	background-color: var(--hatchway-scene-bg);
+	background-image: var(--hatchway-scrim), var(--hatchway-scene-1x);
+	background-position:
+		center,
+		center bottom;
+	background-size:
+		100% 100%,
+		cover;
+	background-repeat: no-repeat;
+}
+
+/* Large or high-density screens get the 2880px file; only this or the 1x file is ever in use. */
+@media (min-width: 1600px), (min-width: 768px) and (min-resolution: 2dppx) {
+	:root[data-hatchway-scene] [data-coding-start] {
+		background-image: var(--hatchway-scrim), var(--hatchway-scene-2x);
+	}
+}
+
+/*
+ * The Hatchway lockup at the start screen's top left, 22px high: the brand kit's mark and wordmark with the hatch in
+ * the theme's colour. Paper on dark, ink on light. It shows whenever a theme is set, with or without a scene.
+ */
+
+:root[data-hatchway-theme="blue-hour"] {
+	--hatchway-lockup: url("./brand/lockup-blue-hour-paper.svg");
+}
+:root[data-hatchway-theme="ember"] {
+	--hatchway-lockup: url("./brand/lockup-ember-paper.svg");
+}
+:root[data-hatchway-theme="frost"] {
+	--hatchway-lockup: url("./brand/lockup-frost-paper.svg");
+}
+:root[data-hatchway-theme="periapsis"] {
+	--hatchway-lockup: url("./brand/lockup-periapsis-paper.svg");
+}
+:root[data-hatchway-theme="stillwater"] {
+	--hatchway-lockup: url("./brand/lockup-stillwater-paper.svg");
+}
+:root[data-hatchway-theme="umbra"] {
+	--hatchway-lockup: url("./brand/lockup-umbra-paper.svg");
+}
+:root[data-hatchway-theme="undertow"] {
+	--hatchway-lockup: url("./brand/lockup-undertow-paper.svg");
+}
+
+:root[data-hatchway-theme="blue-hour"][data-color-scheme="dark"] {
+	--hatchway-lockup: url("./brand/lockup-blue-hour-night.svg");
+}
+:root[data-hatchway-theme="ember"][data-color-scheme="dark"] {
+	--hatchway-lockup: url("./brand/lockup-ember-night.svg");
+}
+:root[data-hatchway-theme="frost"][data-color-scheme="dark"] {
+	--hatchway-lockup: url("./brand/lockup-frost-night.svg");
+}
+:root[data-hatchway-theme="periapsis"][data-color-scheme="dark"] {
+	--hatchway-lockup: url("./brand/lockup-periapsis-night.svg");
+}
+:root[data-hatchway-theme="stillwater"][data-color-scheme="dark"] {
+	--hatchway-lockup: url("./brand/lockup-stillwater-night.svg");
+}
+:root[data-hatchway-theme="umbra"][data-color-scheme="dark"] {
+	--hatchway-lockup: url("./brand/lockup-umbra-night.svg");
+}
+:root[data-hatchway-theme="undertow"][data-color-scheme="dark"] {
+	--hatchway-lockup: url("./brand/lockup-undertow-night.svg");
+}
+
+@media (prefers-color-scheme: dark) {
+	:root[data-hatchway-theme="blue-hour"]:not([data-color-scheme]) {
+		--hatchway-lockup: url("./brand/lockup-blue-hour-night.svg");
+	}
+	:root[data-hatchway-theme="ember"]:not([data-color-scheme]) {
+		--hatchway-lockup: url("./brand/lockup-ember-night.svg");
+	}
+	:root[data-hatchway-theme="frost"]:not([data-color-scheme]) {
+		--hatchway-lockup: url("./brand/lockup-frost-night.svg");
+	}
+	:root[data-hatchway-theme="periapsis"]:not([data-color-scheme]) {
+		--hatchway-lockup: url("./brand/lockup-periapsis-night.svg");
+	}
+	:root[data-hatchway-theme="stillwater"]:not([data-color-scheme]) {
+		--hatchway-lockup: url("./brand/lockup-stillwater-night.svg");
+	}
+	:root[data-hatchway-theme="umbra"]:not([data-color-scheme]) {
+		--hatchway-lockup: url("./brand/lockup-umbra-night.svg");
+	}
+	:root[data-hatchway-theme="undertow"]:not([data-color-scheme]) {
+		--hatchway-lockup: url("./brand/lockup-undertow-night.svg");
+	}
+}
+
+:root[data-hatchway-theme] [data-coding-start] {
+	position: relative;
+}
+
+:root[data-hatchway-theme] [data-coding-start]::before {
+	content: "";
+	position: absolute;
+	inset-block-start: var(--semantic-dimension-space-padding-x-large);
+	inset-inline-start: var(--semantic-dimension-space-padding-x-large);
+	inline-size: calc(22px * 6059 / 1320);
+	block-size: 22px;
+	background-image: var(--hatchway-lockup, none);
+	background-position: left center;
+	background-repeat: no-repeat;
+	background-size: contain;
+	pointer-events: none;
+}
+
+/* The start composer's field: Pi Roam's canvas face, opaque, with a clear border over any scene. */
+:root[data-hatchway-theme] [data-coding-start] [data-composer-field],
+:root[data-hatchway-scene] [data-coding-start] [data-composer-field] {
+	background: var(--semantic-color-background-canvas);
+	border-color: var(--semantic-color-border-primary);
+}
+
+/* Hatchway's typeface on the start screen's heading, when the type attribute chooses it. */
+:root[data-hatchway-type] [data-coding-start] h2 {
+	font-family: var(--semantic-font-family-code);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+/* The empty title row above the start screen takes the scene's sky, so no strip of canvas shows over it. */
+:root[data-hatchway-scene] [data-coding-app="desktop"] main:has([data-coding-start]) {
+	background-color: var(--hatchway-scene-bg);
+}
+
+/* A phone has no clean room for the lockup beside Pi's own mark. */
+:root[data-hatchway-theme] [data-coding-app="phone"] [data-coding-start]::before {
+	content: none;
+}
