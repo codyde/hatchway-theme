@@ -5,3 +5,9 @@
 :root[data-hatchway-theme] :is([data-coding-sidebar], [data-coding-drawer-kept]) {
 	background-color: var(--semantic-color-background-surface);
 }
+
+/* The bar over both, where the window has one of its own (the desktop apps, a phone): the well too, so the sidebar, the
+ * bar and the tabs are one surface around the work. In a browser the bar draws no ground and lies over the page. */
+:root[data-hatchway-theme] [data-title-bar]:not([data-top-bar="row"]) {
+	background-color: var(--semantic-color-background-surface);
+}

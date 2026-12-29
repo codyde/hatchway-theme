@@ -48,7 +48,7 @@ async function observableStylesheet(): Promise<void> {
 	throw new Error("start.css was not among the page's stylesheets");
 }
 
-/** Opens a real page for the case, sets `attrs` on `<html>` and appends the start screen's empty element. */
+/** Opens a real page for the case, sets `attrs` on `<html>` and appends the app's main area with an empty start screen. */
 async function startScreen(options: {
 	readonly scheme: "light" | "dark";
 	readonly attrs: Readonly<Record<string, string | undefined>>;
@@ -61,11 +61,16 @@ async function startScreen(options: {
 	});
 	setRoot(options.attrs);
 	await observableStylesheet();
-	const el = document.createElement("div");
-	el.setAttribute("data-coding-start", "");
+	const app = document.createElement("div");
+	app.setAttribute("data-coding-app", "desktop");
+	const el = document.createElement("main");
+	const start = document.createElement("div");
+	start.setAttribute("data-coding-start", "");
+	el.append(start);
+	app.append(el);
 	el.style.inlineSize = "100vw";
 	el.style.blockSize = "100vh";
-	document.body.prepend(el);
+	document.body.prepend(app);
 	const frames = async () => {
 		await page.loaded();
 		await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
@@ -206,7 +211,7 @@ it("gives the composer field the opaque canvas face and a clear border", async (
 	composer.setAttribute("data-composer-field", "");
 	composer.style.borderWidth = "1px";
 	composer.style.borderStyle = "solid";
-	el.append(composer);
+	el.firstElementChild!.append(composer);
 	const face = document.createElement("div");
 	face.style.backgroundColor = "var(--semantic-color-background-canvas)";
 	const edge = document.createElement("div");
@@ -229,7 +234,7 @@ it("uses the code typeface for the heading only with the type attribute", async 
 	const { el } = await startScreen({ scheme: "light", attrs: {} });
 	const heading = document.createElement("h2");
 	heading.textContent = "What do you want to do?";
-	el.append(heading);
+	el.firstElementChild!.append(heading);
 	const before = getComputedStyle(heading).fontFamily;
 	setRoot({ "data-hatchway-type": "hatchway" });
 	const style = getComputedStyle(heading);

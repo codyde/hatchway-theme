@@ -4,7 +4,7 @@
  * Every rule sits below one of the look's attributes on `:root` (`data-hatchway-theme`, `data-hatchway-scene`,
  * `data-hatchway-type`), so Pi Roam's own look stays untouched without one.
  *
- * The scene is drawn behind `[data-coding-start]`, anchored bottom centre and covered, so the horizon stays at the
+ * The scene is drawn on the main area while it shows a start screen, Pi's or a project's, anchored bottom centre and covered, so the horizon stays at the
  * bottom. Light is the default; dark follows `:root[data-color-scheme="dark"]` or, with no attribute, the device's
  * `prefers-color-scheme`. Only the matching image is in a computed `background-image`, so just one is downloaded.
  * Each image sits on the flat colour of its top edge, sampled from the scene files (2880 and 1920 alike).
@@ -125,9 +125,9 @@
  * the "Work in…" sentence so they stay readable over any artwork. The sky's colour, not the canvas: graphite over a
  * black sky shows as a grey haze.
  */
-:root[data-hatchway-scene] [data-coding-start] {
+:root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
 	--hatchway-scrim: radial-gradient(
-		ellipse 68% 56% at 50% 44%,
+		ellipse 68% 56% at 50% 50%,
 		color-mix(in srgb, var(--hatchway-scene-bg) 88%, transparent) 0%,
 		color-mix(in srgb, var(--hatchway-scene-bg) 62%, transparent) 52%,
 		transparent 100%
@@ -145,31 +145,47 @@
 
 /* Large or high-density screens get the 2880px file; only this or the 1x file is ever in use. */
 @media (min-width: 1600px), (min-width: 768px) and (min-resolution: 2dppx) {
-	:root[data-hatchway-scene] [data-coding-start] {
+	:root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
 		background-image: var(--hatchway-scrim), var(--hatchway-scene-2x);
 	}
 }
 
 /* Pi Roam's tour invitation has no place on Hatchway's start screen; Home still offers the tour. */
-:root[data-hatchway-theme] [data-coding-start] [data-onboarding-show-around] {
+:root[data-hatchway-theme] :is([data-coding-start], [data-coding-project]) [data-onboarding-show-around] {
 	display: none;
 }
 
 /* The start composer's field: Pi Roam's canvas face, opaque, with a clear border over any scene. */
-:root[data-hatchway-theme] [data-coding-start] [data-composer-field],
-:root[data-hatchway-scene] [data-coding-start] [data-composer-field] {
+:root[data-hatchway-theme] :is([data-coding-start], [data-coding-project]) [data-composer-field],
+:root[data-hatchway-scene] :is([data-coding-start], [data-coding-project]) [data-composer-field] {
 	background: var(--semantic-color-background-canvas);
 	border-color: var(--semantic-color-border-primary);
 }
 
 /* Hatchway's typeface on the start screen's heading, when the type attribute chooses it. */
-:root[data-hatchway-type] [data-coding-start] h2 {
+:root[data-hatchway-type] :is([data-coding-start], [data-coding-project]) h2 {
 	font-family: var(--semantic-font-family-code);
 	font-weight: 700;
 	letter-spacing: -0.02em;
 }
 
-/* The empty title row above the start screen takes the scene's sky, so no strip of canvas shows over it. */
-:root[data-hatchway-scene] [data-coding-app="desktop"] main:has([data-coding-start]) {
-	background-color: var(--hatchway-scene-bg);
+/* The model picker under the field sits on a chip of the field's face, so artwork never runs behind its words. Drawn as a
+ * shadow: nothing moves. */
+:root[data-hatchway-scene] :is([data-coding-start], [data-coding-project]) [data-composer-footer] {
+	inline-size: fit-content;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+	box-shadow: 0 0 0 var(--semantic-dimension-space-padding-xx-small) var(--semantic-color-background-canvas);
+}
+
+/*
+ * The mark, the question and the field stand in the middle of the screen, a touch above it for the eye; Pi Roam puts the
+ * field at 40%, which leaves the block high over a scene. 7.5rem is half the block with an empty field. Placed from the
+ * screen's height, not centred, as Pi Roam does: a growing message grows downwards and the mark never moves. A touch
+ * device keeps Pi Roam's place at the top, clear of the keyboard.
+ */
+@media not ((pointer: coarse) and (not (any-pointer: fine))) {
+	:root[data-hatchway-theme] :is([data-coding-start], [data-coding-project]) > :has([data-coding-start-composer]) {
+		padding-block-start: max(var(--semantic-dimension-space-padding-xxx-large), 48cqb - 7.5rem);
+	}
 }

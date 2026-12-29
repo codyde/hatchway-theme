@@ -114,7 +114,9 @@
 	background: var(--hatchway-mark-small) center / contain no-repeat;
 }
 
-:root[data-hatchway-theme] [data-coding-start] svg[viewBox="0 0 4 4"][shape-rendering="crispEdges"] {
+:root[data-hatchway-theme]
+	:is([data-coding-start], [data-coding-project])
+	svg[viewBox="0 0 4 4"][shape-rendering="crispEdges"] {
 	background-image: var(--hatchway-mark);
 }
 

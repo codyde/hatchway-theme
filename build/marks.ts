@@ -75,7 +75,7 @@ ${rules.join("\n\n")}
 	background: var(--hatchway-mark-small) center / contain no-repeat;
 }
 
-:root[data-hatchway-theme] [data-coding-start] ${PI_MARK} {
+:root[data-hatchway-theme] :is([data-coding-start], [data-coding-project]) ${PI_MARK} {
 	background-image: var(--hatchway-mark);
 }
 

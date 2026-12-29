@@ -8,6 +8,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BACKGROUND_CONTEXT } from "@earendil-works/pi-roam/v1";
+import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
 import { openPage, owner, targetPath, thingsStore } from "@earendil-works/pi-roam/v1/testing";
 import { DEFAULTS, PALETTE_IDS, type PaletteId } from "../palettes.ts";
@@ -20,6 +21,7 @@ type Rect = { readonly left: number; readonly top: number; readonly right: numbe
 
 const VIEWPORTS: readonly (Viewport & { readonly name: string })[] = [
 	{ name: "desktop", width: 1440, height: 900, phone: false },
+	{ name: "laptop", width: 1024, height: 700, phone: false },
 	{ name: "phone", width: 390, height: 844, phone: true },
 ];
 
@@ -119,9 +121,9 @@ async function settle(page: Awaited<ReturnType<typeof openPage>>): Promise<void>
 		await Promise.all([...document.images].map((img) => img.complete
 			? null
 			: new Promise((done) => { img.onload = img.onerror = () => done(true); })));
-		const start = document.querySelector("[data-coding-start]");
-		if (start) {
-			const bg = getComputedStyle(start).backgroundImage;
+		const main = document.querySelector("main:has([data-coding-start], [data-coding-project])");
+		if (main) {
+			const bg = getComputedStyle(main).backgroundImage;
 			const urls = bg.split('url("').slice(1).map((part) => part.split('"')[0]);
 			await Promise.all(urls.map((src) => new Promise((done) => {
 				const img = new Image();
@@ -175,8 +177,8 @@ function measure(page: Awaited<ReturnType<typeof openPage>>): Promise<Geometry |
 			heading: heading === null ? null : rect(heading.getBoundingClientRect()),
 			places: places === null ? null : rect(places.getBoundingClientRect()),
 			controls,
-			scene: getComputedStyle(start).backgroundImage,
-			sceneColor: getComputedStyle(start).backgroundColor,
+			scene: getComputedStyle(start.closest("main")).backgroundImage,
+			sceneColor: getComputedStyle(start.closest("main")).backgroundColor,
 			fieldColor: field === null ? null : getComputedStyle(field).backgroundColor,
 		};
 	})()`);
@@ -296,8 +298,22 @@ export async function captureShots(): Promise<ShotResult | null> {
 					await shoot(page, `start-${theme}-${scheme}-${viewport.width}x${viewport.height}`);
 				}
 
-				// A document page: text, buttons, fields and code.
+				// A project's own start screen: the same composer under the project's header.
 				const store = await thingsStore(page.server.host, BACKGROUND_CONTEXT);
+				const by = { kind: "person", person: page.as.person } as const;
+				const project = await store.makeWorkspace(
+					{ kind: Project.name, workspace: store.pi, name: "webshop", input: { folder: "/tmp" }, by },
+					BACKGROUND_CONTEXT,
+				);
+				await page.open(targetPath([store.pi, project], { kind: "workspace", workspace: project }));
+				await page.browser.wait(`document.querySelector("[data-coding-project] [data-composer-field]") !== null`);
+				for (const theme of config.themes) {
+					await applyLook(page, theme, scheme);
+					await settle(page);
+					await shoot(page, `project-${theme}-${scheme}-${viewport.width}x${viewport.height}`);
+				}
+
+				// A document page: text, buttons, fields and code.
 				const documentId = await store.make(
 					{
 						kind: DocumentKind.name,
