@@ -1,0 +1,174 @@
+{
+  "version": "1.4.0",
+  "density": {
+    "compact": {
+      "height": 28,
+      "fontSize": 12,
+      "paddingX": 9,
+      "gap": 6,
+      "radius": 5
+    },
+    "regular": {
+      "height": 36,
+      "fontSize": 13,
+      "paddingX": 12,
+      "gap": 8,
+      "radius": 7
+    },
+    "touch": {
+      "height": 44,
+      "fontSize": 14,
+      "paddingX": 16,
+      "gap": 8,
+      "radius": 9
+    }
+  },
+  "font": "Hatchway Mono II",
+  "icon": {
+    "family": "Draft",
+    "size": 16
+  },
+  "focus": {
+    "width": 2,
+    "offset": 2
+  },
+  "motion": {
+    "ms": 120,
+    "reducedMs": 0
+  },
+  "card": {
+    "radius": 11,
+    "padding": 16,
+    "gap": 8
+  },
+  "appearances": {
+    "light": {
+      "surface": "#ffffff",
+      "ink": "#191a1d",
+      "danger": "#ac1638",
+      "success": "#126342",
+      "merged": "#6b33ae"
+    },
+    "dark": {
+      "surface": "#141518",
+      "ink": "#f8f7f5",
+      "danger": "#ff8395",
+      "success": "#78dfb1",
+      "merged": "#c39af9"
+    }
+  },
+  "themes": {
+    "blue-hour": {
+      "light": {
+        "accent": "#1758CE",
+        "onAccent": "#ffffff",
+        "hover": "#1654c3",
+        "pressed": "#1652be",
+        "focus": "#1758CE"
+      },
+      "dark": {
+        "accent": "#3367df",
+        "onAccent": "#ffffff",
+        "hover": "#3162d4",
+        "pressed": "#305fcd",
+        "focus": "#427bff"
+      }
+    },
+    "ember": {
+      "light": {
+        "accent": "#BE490C",
+        "onAccent": "#ffffff",
+        "hover": "#b4460c",
+        "pressed": "#af440c",
+        "focus": "#BE490C"
+      },
+      "dark": {
+        "accent": "#ff8737",
+        "onAccent": "#0b0c0e",
+        "hover": "#ff8e42",
+        "pressed": "#ff9148",
+        "focus": "#ff8737"
+      }
+    },
+    "frost": {
+      "light": {
+        "accent": "#366484",
+        "onAccent": "#ffffff",
+        "hover": "#345f7e",
+        "pressed": "#325d7a",
+        "focus": "#366484"
+      },
+      "dark": {
+        "accent": "#9bcce4",
+        "onAccent": "#0b0c0e",
+        "hover": "#a1cfe5",
+        "pressed": "#a4d0e6",
+        "focus": "#9bcce4"
+      }
+    },
+    "periapsis": {
+      "light": {
+        "accent": "#7738C2",
+        "onAccent": "#ffffff",
+        "hover": "#7136b8",
+        "pressed": "#6e34b3",
+        "focus": "#7738C2"
+      },
+      "dark": {
+        "accent": "#ba84fe",
+        "onAccent": "#0b0c0e",
+        "hover": "#be8bfe",
+        "pressed": "#c08efe",
+        "focus": "#ba84fe"
+      }
+    },
+    "undertow": {
+      "light": {
+        "accent": "#007965",
+        "onAccent": "#ffffff",
+        "hover": "#017360",
+        "pressed": "#01705e",
+        "focus": "#007965"
+      },
+      "dark": {
+        "accent": "#28e7b7",
+        "onAccent": "#0b0c0e",
+        "hover": "#34e8bb",
+        "pressed": "#3ae9bd",
+        "focus": "#28e7b7"
+      }
+    },
+    "stillwater": {
+      "light": {
+        "accent": "#CA400F",
+        "onAccent": "#ffffff",
+        "hover": "#bf3d0f",
+        "pressed": "#ba3c0f",
+        "focus": "#CA400F"
+      },
+      "dark": {
+        "accent": "#ff6035",
+        "onAccent": "#0b0c0e",
+        "hover": "#ff6940",
+        "pressed": "#ff6e46",
+        "focus": "#ff9179"
+      }
+    },
+    "umbra": {
+      "light": {
+        "accent": "#AB1F42",
+        "onAccent": "#ffffff",
+        "hover": "#a21e3f",
+        "pressed": "#9d1d3e",
+        "focus": "#AB1F42"
+      },
+      "dark": {
+        "accent": "#d52440",
+        "onAccent": "#ffffff",
+        "hover": "#ca233d",
+        "pressed": "#c4223c",
+        "focus": "#ff3547"
+      }
+    }
+  }
+}

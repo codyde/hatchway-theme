@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "hatchway-look",
+	"version": "0.1.0",
+	"title": "Hatchway Look",
+	"description": "Hatchway's type, seven Passage themes and start screen scenes for Pi Roam, in light and dark. Pi Roam's own look stays one choice away."
+}

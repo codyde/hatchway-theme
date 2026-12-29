@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "defaults": {
+    "desktop": "stillwater",
+    "web": "stillwater",
+    "ios": "blue-hour"
+  },
+  "hatchIndex": 1,
+  "ink": "#191a1d",
+  "paper": "#f8f7f5",
+  "themes": [
+    {
+      "id": "blue-hour",
+      "label": "Blue Hour",
+      "colors": [
+        "#d6f6ff",
+        "#42b4ff",
+        "#1952ff"
+      ],
+      "iosSet": "AppIcon",
+      "collection": "main",
+      "accentLight": "#1758CE",
+      "accentDark": "#427bff",
+      "hatchLight": "#0075be",
+      "controlDark": "#3367df"
+    },
+    {
+      "id": "ember",
+      "label": "Ember",
+      "colors": [
+        "#fff0a0",
+        "#ff8b16",
+        "#ff3119"
+      ],
+      "iosSet": "AppIconEmber",
+      "collection": "main",
+      "accentLight": "#BE490C",
+      "accentDark": "#ff8737",
+      "hatchLight": "#be5a02"
+    },
+    {
+      "id": "frost",
+      "label": "Frost",
+      "colors": [
+        "#eefcfe",
+        "#91ccec",
+        "#366b8b"
+      ],
+      "iosSet": "AppIconFrost",
+      "collection": "main",
+      "accentLight": "#366484",
+      "accentDark": "#9bcce4",
+      "hatchLight": "#487e9b"
+    },
+    {
+      "id": "periapsis",
+      "label": "Periapsis",
+      "colors": [
+        "#fbeaff",
+        "#c383ff",
+        "#7b36ff"
+      ],
+      "iosSet": "AppIconPeriapsis",
+      "collection": "main",
+      "accentLight": "#7738C2",
+      "accentDark": "#ba84fe",
+      "hatchLight": "#9149cf"
+    },
+    {
+      "id": "undertow",
+      "label": "Undertow",
+      "colors": [
+        "#c3ffdd",
+        "#0cf5bb",
+        "#00a38d"
+      ],
+      "iosSet": "AppIconUndertow",
+      "collection": "main",
+      "accentLight": "#007965",
+      "accentDark": "#28e7b7",
+      "hatchLight": "#008466"
+    },
+    {
+      "id": "stillwater",
+      "label": "Stillwater",
+      "colors": [
+        "#feaa53",
+        "#f54f05",
+        "#af0406"
+      ],
+      "iosSet": "AppIconStillwater",
+      "collection": "main",
+      "accentLight": "#CA400F",
+      "accentDark": "#ff9179",
+      "controlDark": "#ff6035",
+      "hatchLight": "#d64404"
+    },
+    {
+      "id": "umbra",
+      "label": "Umbra",
+      "colors": [
+        "#f68f00",
+        "#f50827",
+        "#8f0107"
+      ],
+      "iosSet": "AppIconUmbra",
+      "collection": "main",
+      "accentLight": "#AB1F42",
+      "accentDark": "#ff3547",
+      "hatchLight": "#f00827",
+      "controlDark": "#d52440"
+    },
+    {
+      "id": "silver",
+      "label": "Silver",
+      "colors": [
+        "#ffffff",
+        "#c6ccda",
+        "#7c879f"
+      ],
+      "iosSet": "AppIconSilver",
+      "collection": "icon-only",
+      "hatchLight": "#687488"
+    },
+    {
+      "id": "rose",
+      "label": "Rose",
+      "colors": [
+        "#ffe0f5",
+        "#ff76ae",
+        "#ed255d"
+      ],
+      "iosSet": "AppIconRose",
+      "collection": "icon-only",
+      "hatchLight": "#cf337f"
+    },
+    {
+      "id": "solar",
+      "label": "Solar",
+      "colors": [
+        "#faff9a",
+        "#b2f745",
+        "#15ad76"
+      ],
+      "iosSet": "AppIconSolar",
+      "collection": "icon-only",
+      "hatchLight": "#538300"
+    },
+    {
+      "id": "dusk",
+      "label": "Dusk",
+      "colors": [
+        "#ffbf73",
+        "#ff4a81",
+        "#933cff"
+      ],
+      "iosSet": "AppIconDusk",
+      "collection": "icon-only",
+      "hatchLight": "#da2d67"
+    }
+  ],
+  "migrations": {
+    "wallpaper": {
+      "high-sun": "stillwater",
+      "last-light": "stillwater",
+      "alpenglow": "stillwater"
+    },
+    "icon": {
+      "high-sun": "match",
+      "last-light": "match",
+      "alpenglow": "match"
+    }
+  },
+  "controls": {
+    "density": {
+      "compact": {
+        "height": 28,
+        "fontSize": 12,
+        "paddingX": 9,
+        "gap": 6,
+        "radius": 5
+      },
+      "regular": {
+        "height": 36,
+        "fontSize": 13,
+        "paddingX": 12,
+        "gap": 8,
+        "radius": 7
+      },
+      "touch": {
+        "height": 44,
+        "fontSize": 14,
+        "paddingX": 16,
+        "gap": 8,
+        "radius": 9
+      }
+    },
+    "font": "Hatchway Mono II",
+    "icon": {
+      "family": "Draft",
+      "size": 16
+    },
+    "focus": {
+      "width": 2,
+      "offset": 2
+    },
+    "motion": {
+      "ms": 120,
+      "reducedMs": 0
+    },
+    "card": {
+      "radius": 11,
+      "padding": 16,
+      "gap": 8
+    },
+    "appearances": {
+      "light": {
+        "surface": "#ffffff",
+        "ink": "#191a1d",
+        "danger": "#ac1638",
+        "success": "#126342",
+        "merged": "#6b33ae"
+      },
+      "dark": {
+        "surface": "#141518",
+        "ink": "#f8f7f5",
+        "danger": "#ff8395",
+        "success": "#78dfb1",
+        "merged": "#c39af9"
+      }
+    },
+    "onAccent": {
+      "light": "#ffffff",
+      "dark": "#0b0c0e"
+    }
+  }
+}
