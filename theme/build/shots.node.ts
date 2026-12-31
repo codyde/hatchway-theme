@@ -101,7 +101,11 @@ const inside = (inner: Rect, outer: Rect): boolean =>
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /** Sets the look's attributes on `<html>` directly, as the task allows for pictures. */
-async function applyLook(page: Awaited<ReturnType<typeof openPage>>, theme: PaletteId, scheme: Scheme): Promise<void> {
+export async function applyLook(
+	page: Awaited<ReturnType<typeof openPage>>,
+	theme: PaletteId,
+	scheme: Scheme,
+): Promise<void> {
 	const source = JSON.stringify({ theme, scheme });
 	await page.browser.evaluate(`(() => {
 		const look = ${source};
@@ -115,7 +119,7 @@ async function applyLook(page: Awaited<ReturnType<typeof openPage>>, theme: Pale
 }
 
 /** Waits for fonts, images and the scene image the start screen uses, and for two painted frames. */
-async function settle(page: Awaited<ReturnType<typeof openPage>>): Promise<void> {
+export async function settle(page: Awaited<ReturnType<typeof openPage>>): Promise<void> {
 	await page.browser.evaluate(`(async () => {
 		await document.fonts.ready;
 		await Promise.all([...document.images].map((img) => img.complete

@@ -3,7 +3,7 @@
 Hatchway's look for [Pi Roam](https://pi.dev): seven colour themes, matching start screen scenes and Hatchway's
 typefaces, in light and dark. Pi Roam's own look stays one click away.
 
-![The start screen in Stillwater, dark](docs/screenshots/stillwater-dark.webp)
+![A session in Stillwater, dark, with its changes beside the chat](docs/screenshots/work-stillwater-dark.webp)
 
 ## What you get
 
@@ -28,19 +28,23 @@ Each person picks their own look. It changes nothing for anyone else on the same
 | **Stillwater** | ![Stillwater, dark](docs/screenshots/stillwater-dark.webp) | ![Stillwater, light](docs/screenshots/stillwater-light.webp) |
 | **Umbra** | ![Umbra, dark](docs/screenshots/umbra-dark.webp) | ![Umbra, light](docs/screenshots/umbra-light.webp) |
 
-### Beyond the start screen
+### At work
 
-The theme colours the rest of Pi Roam too: the sidebar, documents, buttons, fields and code. This is Stillwater.
+The theme colours all of Pi Roam: the sidebar, conversations, code, changes and documents.
 
-| Dark | Light |
+| | |
 | --- | --- |
-| ![A document in Stillwater, dark](docs/screenshots/document-dark.webp) | ![A document in Stillwater, light](docs/screenshots/document-light.webp) |
+| ![A session in Blue Hour, dark](docs/screenshots/work-blue-hour-dark.webp)<br>Blue Hour, dark | ![A session in Stillwater, light](docs/screenshots/work-stillwater-light.webp)<br>Stillwater, light |
+| ![A session in Periapsis, dark](docs/screenshots/work-periapsis-dark.webp)<br>Periapsis, dark | ![A session in Undertow, light](docs/screenshots/work-undertow-light.webp)<br>Undertow, light |
+| ![A document in Stillwater, dark](docs/screenshots/document-dark.webp)<br>A document in Stillwater, dark | ![A session in Ember, light](docs/screenshots/work-ember-light.webp)<br>Ember, light |
 
 ### On a phone
 
-| Blue Hour, dark | Periapsis, light | Undertow, dark | Ember, light |
+| Blue Hour, dark | Undertow, dark | Ember, light | Periapsis, light |
 | --- | --- | --- | --- |
-| ![Blue Hour, dark, on a phone](docs/screenshots/phone-blue-hour-dark.webp) | ![Periapsis, light, on a phone](docs/screenshots/phone-periapsis-light.webp) | ![Undertow, dark, on a phone](docs/screenshots/phone-undertow-dark.webp) | ![Ember, light, on a phone](docs/screenshots/phone-ember-light.webp) |
+| ![Blue Hour, dark, on a phone](docs/screenshots/phone-start-blue-hour-dark.webp) | ![Undertow, dark, on a phone](docs/screenshots/phone-session-undertow-dark.webp) | ![Ember, light, on a phone](docs/screenshots/phone-start-ember-light.webp) | ![Periapsis, light, on a phone](docs/screenshots/phone-session-periapsis-light.webp) |
+
+The projects and conversation are samples.
 
 ## Before you install
 
@@ -143,13 +147,14 @@ More rules for working here are in [AGENTS.md](AGENTS.md).
 
 ### Screenshots
 
-The pictures above come from the page tests. To take them again, for every theme, into `.shots/`:
+The pictures above are real Pi Roam pages filled with sample work. The agent's file edits and tests really run, on a
+scripted model, so nothing is asked of a real one. To take them again, for every theme, into `.shots/readme/`:
 
 ```sh
-HATCHWAY_SHOTS=$PWD/.shots HATCHWAY_SHOTS_THEMES=blue-hour,ember,frost,periapsis,undertow,stillwater,umbra dev/page
+HATCHWAY_README_SHOTS=$PWD/.shots/readme dev/page
 ```
 
-Then convert the ones you need to WebP in `docs/screenshots/`.
+What they show is in `theme/build/readme-sample.node.ts`. Convert the ones you need to WebP in `docs/screenshots/`.
 
 ### Release
 
