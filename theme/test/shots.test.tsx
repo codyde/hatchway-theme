@@ -5,7 +5,7 @@
 //
 // Run it with:
 //
-//   HATCHWAY_SHOTS=/Users/codydearkland/projects/hatchway-theme/.shots npm run test:page
+//   HATCHWAY_SHOTS=$PWD/.shots npm run test:page
 //
 // Environment:
 //   HATCHWAY_SHOTS          where the PNGs (and layout.json) go; without it the case does nothing.

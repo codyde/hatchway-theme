@@ -48,16 +48,7 @@ The projects and conversation are samples.
 
 ## Before you install
 
-- Pi Roam 1.12 or a later 1.x version.
-- Access to this private repository, with git on the machine that runs Pi signed in to GitHub. With the GitHub CLI:
-
-  ```sh
-  gh auth login
-  gh auth setup-git
-  git ls-remote https://github.com/codyde/hatchway-theme
-  ```
-
-  The last command prints a list of commits when access works.
+You need Pi Roam 1.12 or a later 1.x version, with git on the machine that runs Pi.
 
 ## Install
 
@@ -113,8 +104,8 @@ pi-roam plugin update git:github.com/codyde/hatchway-theme
 
 ## Troubleshooting
 
-- **The repository isn't found, or access is denied**: run the `git ls-remote` command above on the machine that runs
-  Pi, as the user that runs it.
+- **Look up fails**: check that `git ls-remote https://github.com/codyde/hatchway-theme` works on the machine that runs
+  Pi.
 - **`pi-roam: command not found`**: use the Plugins page. The desktop app doesn't always put the command on your PATH.
 - **Start screen and Typeface are missing from the settings**: they show once a Hatchway theme is chosen.
 
@@ -167,9 +158,11 @@ An install without a tag follows `main`, so anything pushed there is offered as 
 
 ## Related
 
-`hatchway-sandboxes`, Hatchway's sandbox provider for Pi Roam, is a separate plugin in
-[codyde/hatchway-roam](https://github.com/codyde/hatchway-roam). Neither needs the other.
+`hatchway-sandboxes`, Hatchway's sandbox provider for Pi Roam, is a separate plugin. Neither needs the other.
 
 ## License
 
-Private and unlicensed. The fonts and artwork belong to Hatchway's brand kit: keep this repository private.
+Copyright © 2026 Cody De Arkland. All rights reserved.
+
+The source is public so you can read it and install the plugin in Pi Roam. No license is granted to reuse the code, or to
+extract, redistribute or use the typefaces, artwork or marks on their own. See [NOTICE.md](NOTICE.md).

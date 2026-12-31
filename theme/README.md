@@ -20,6 +20,5 @@ screen and typeface rows wait until a Hatchway theme is chosen again. Turning th
 
 ## Install and update
 
-The Plugins page installs it from `git:github.com/codyde/hatchway-theme` and offers its updates. The repository is private,
-so git on Pi's machine must be signed in to GitHub. The full setup is in the
+The Plugins page installs it from `git:github.com/codyde/hatchway-theme` and offers its updates. The full setup is in the
 [repository's README](https://github.com/codyde/hatchway-theme#readme).
