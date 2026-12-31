@@ -68,7 +68,7 @@
 	border-color: var(--semantic-color-border-primary);
 }
 
-/* Chosen: a stronger edge and the check badge, not colour alone. */
+/* Chosen: a stronger edge and the check badge, not color alone. */
 .card.card[data-checked] {
 	border-color: var(--semantic-color-border-primary);
 	box-shadow: 0 0 0 var(--semantic-dimension-border-width-default) var(--semantic-color-border-primary);

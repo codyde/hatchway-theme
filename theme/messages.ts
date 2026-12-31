@@ -22,7 +22,7 @@ export const messages = themePlugin.messages({
 		sceneMatch: "Match theme",
 		sceneNone: "None",
 		typeface: "Typeface",
-		typefaceLine: "Hatchway's typefaces, or Pi Roam's under Hatchway's colours.",
+		typefaceLine: "Hatchway's typefaces, or Pi Roam's under Hatchway's colors.",
 		typeHatchway: "Hatchway",
 		typePiRoam: "Pi Roam",
 		piRoamNote: "Start screen and typeface follow a Hatchway theme.",

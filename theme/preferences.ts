@@ -18,7 +18,7 @@ export const Scene = themePlugin.preference<SceneChoice>("scene", {
 	default: DEFAULTS.scene,
 });
 
-/** Which typefaces: Hatchway's, or Pi Roam's under Hatchway's colours. */
+/** Which typefaces: Hatchway's, or Pi Roam's under Hatchway's colors. */
 export const Type = themePlugin.preference<TypeChoice>("type", {
 	version: 1,
 	schema: oneOf("hatchway", ORIGINAL),

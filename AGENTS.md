@@ -7,4 +7,4 @@
 - Never kill a process you did not start: no `pkill`, no `killall`.
 - The brand kit's fonts are private. This repository stays private.
 - A release: the same version in `theme/plugin.json` and `package.json`, a `theme/CHANGELOG.md` heading, a tag `v<version>`. Pi installs it from GitHub, so a local edit shows only once pushed and updated.
-- Tabs, not spaces. Comments say why, briefly. Text people read is plain and short, in sentence case.
+- Tabs, not spaces. Comments say why, briefly. Text people read is plain and short, in sentence case, with US spelling.

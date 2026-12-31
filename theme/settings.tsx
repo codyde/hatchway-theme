@@ -1,7 +1,7 @@
 // The Hatchway section of the person's own settings (`preferenceSection`): the theme gallery, the start screen's scene
 // and the typefaces. A pick is saved at once; a refusal shows under its control. Pi Roam's card is the way back to Pi
 // Roam's own look: it removes every Hatchway attribute, and the start screen and typeface controls wait for a
-// Hatchway theme. Every colour, size and font here is Pi's own semantic token, so the section looks right under Pi
+// Hatchway theme. Every color, size and font here is Pi's own semantic token, so the section looks right under Pi
 // Roam's look too.
 
 import { Heading, Radio } from "@earendil-works/elanor-react";
@@ -105,7 +105,7 @@ function useThemePick() {
 	return { theme, pick, refusal };
 }
 
-/** The light or dark mode in effect now: Pi's colour-scheme attribute, else the device's preference. */
+/** The light or dark mode in effect now: Pi's color-scheme attribute, else the device's preference. */
 function currentScheme(): "light" | "dark" {
 	const scheme = document.documentElement.getAttribute("data-color-scheme");
 	if (scheme === "light" || scheme === "dark") return scheme;

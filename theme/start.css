@@ -4,11 +4,11 @@
  * Every rule sits below one of the look's attributes on `:root` (`data-hatchway-theme`, `data-hatchway-scene`,
  * `data-hatchway-type`), so Pi Roam's own look stays untouched without one.
  *
- * The scene is drawn on the main area while it shows a start screen, Pi's or a project's, anchored bottom centre and covered, so the horizon stays at the
+ * The scene is drawn on the main area while it shows a start screen, Pi's or a project's, anchored bottom center and covered, so the horizon stays at the
  * bottom. Light is the default; dark follows `:root[data-color-scheme="dark"]` or, with no attribute, the device's
  * `prefers-color-scheme`. A phone held upright draws a composition of its own.
  * Only the matching image is in a computed `background-image`, so just one is downloaded.
- * Each image sits on the flat colour of its top edge, sampled from the scene files (2880 and 1920 alike).
+ * Each image sits on the flat color of its top edge, sampled from the scene files (2880 and 1920 alike).
  */
 
 :root[data-hatchway-scene="blue-hour"] {
@@ -144,8 +144,8 @@
 
 /*
  * The start screen behind the composer: the scene, with a soft scrim of the scene's own sky behind the heading and
- * the "Work in…" sentence so they stay readable over any artwork. The sky's colour, not the canvas: graphite over a
- * black sky shows as a grey haze.
+ * the "Work in…" sentence so they stay readable over any artwork. The sky's color, not the canvas: graphite over a
+ * black sky shows as a gray haze.
  */
 :root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
 	--hatchway-scrim: radial-gradient(
@@ -215,7 +215,7 @@
 /*
  * The mark, the question and the field stand in the middle of the screen, a touch above it for the eye; Pi Roam puts the
  * field at 40%, which leaves the block high over a scene. 7.5rem is half the block with an empty field. Placed from the
- * screen's height, not centred, as Pi Roam does: a growing message grows downwards and the mark never moves. A touch
+ * screen's height, not centered, as Pi Roam does: a growing message grows downward and the mark never moves. A touch
  * device keeps Pi Roam's place at the top, clear of the keyboard.
  */
 @media not ((pointer: coarse) and (not (any-pointer: fine))) {

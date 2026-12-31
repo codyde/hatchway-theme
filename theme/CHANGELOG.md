@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Changed
+
+- US spelling in the settings and docs.
+
 ## [0.2.0]
 
 ### Changed

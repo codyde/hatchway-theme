@@ -1,4 +1,4 @@
-// Proves the colour theme and typefaces: the generated sheet matches its generator, every colour token Pi Roam
+// Proves the color theme and typefaces: the generated sheet matches its generator, every color token Pi Roam
 // declares is either set or openly kept, rules stay under the look's attributes, contrast holds in all 14 theme and
 // scheme pairs, and fonts apply only under the type attribute. Pure node:test, no page.
 
@@ -57,13 +57,13 @@ function parseRules(css: string): ParsedRule[] {
 
 const themeRules = parseRules(themeCss);
 const fontRules = parseRules(fontsCss);
-const declaredColourTokens = new Set<string>();
+const declaredColorTokens = new Set<string>();
 const declaredProps = new Set<string>();
 for (const rule of themeRules) {
 	for (const [prop] of rule.declarations) {
 		if (!prop.startsWith("--")) continue;
 		declaredProps.add(prop);
-		if (/^--semantic-(color|shadow)-/.test(prop)) declaredColourTokens.add(prop);
+		if (/^--semantic-(color|shadow)-/.test(prop)) declaredColorTokens.add(prop);
 	}
 }
 
@@ -136,7 +136,7 @@ interface Rgba {
 	a: number;
 }
 
-function parseColour(value: string): Rgba {
+function parseColor(value: string): Rgba {
 	if (value === "transparent") return { r: 0, g: 0, b: 0, a: 0 };
 	const hex = /^#([0-9a-f]{6})$/i.exec(value);
 	if (hex) {
@@ -152,7 +152,7 @@ function parseColour(value: string): Rgba {
 	if (rgb) {
 		return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]), a: rgb[4] === undefined ? 1 : Number(rgb[4]) };
 	}
-	throw new Error(`Not a colour: ${value}`);
+	throw new Error(`Not a color: ${value}`);
 }
 
 function over(top: Rgba, bottom: Rgba): Rgba {
@@ -166,8 +166,8 @@ function over(top: Rgba, bottom: Rgba): Rgba {
 	};
 }
 
-function relativeLuminance(colour: Rgba): number {
-	const [r, g, b] = [colour.r, colour.g, colour.b].map((channel) => {
+function relativeLuminance(color: Rgba): number {
+	const [r, g, b] = [color.r, color.g, color.b].map((channel) => {
 		const value = channel / 255;
 		return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 	});
@@ -180,10 +180,10 @@ function contrastRatio(foreground: Rgba, background: Rgba): number {
 	return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-function tokenColour(combo: { id: string; scheme: Scheme; values: Map<string, string> }, token: string): Rgba {
+function tokenColor(combo: { id: string; scheme: Scheme; values: Map<string, string> }, token: string): Rgba {
 	const value = combo.values.get(token);
 	if (value === undefined) throw new Error(`${combo.id}/${combo.scheme}: missing ${token}`);
-	return parseColour(value);
+	return parseColor(value);
 }
 
 function measure(
@@ -192,11 +192,11 @@ function measure(
 	background: string,
 	backdrop?: string,
 ): number {
-	const fg = tokenColour(combo, foreground);
-	let bg = tokenColour(combo, background);
+	const fg = tokenColor(combo, foreground);
+	let bg = tokenColor(combo, background);
 	if (bg.a < 1) {
 		if (!backdrop) throw new Error(`${combo.id}/${combo.scheme}: ${background} is translucent; name a backdrop`);
-		bg = over(bg, tokenColour(combo, backdrop));
+		bg = over(bg, tokenColor(combo, backdrop));
 	}
 	return contrastRatio(over(fg, bg), bg);
 }
@@ -213,7 +213,7 @@ for (const id of PALETTE_IDS) {
 		const resolved = themeMap(id, scheme);
 		for (const [prop, value] of resolved.values) {
 			if (/^--semantic-color-/.test(prop)) {
-				assert.doesNotThrow(() => parseColour(value), `${id}/${scheme}: ${prop} resolves to a colour (${value})`);
+				assert.doesNotThrow(() => parseColor(value), `${id}/${scheme}: ${prop} resolves to a color (${value})`);
 			}
 		}
 		COMBOS.push({ id, scheme, values: resolved.values });
@@ -245,21 +245,21 @@ test("theme.css is exactly what build/theme.ts writes", () => {
 	assert.equal(themeCss, buildThemeCss());
 });
 
-test("every colour and shadow token Pi declares is either set or in the commented allowlist", () => {
+test("every color and shadow token Pi declares is either set or in the commented allowlist", () => {
 	const piTokens = new Set<string>();
 	for (const match of piTokensCss.matchAll(/(--semantic-(?:color|shadow)-[a-z0-9-]+)\s*:/g)) {
 		piTokens.add(match[1]);
 	}
-	assert.ok(piTokens.size > 150, `Expected Pi's semantic colour tokens, found ${piTokens.size}`);
+	assert.ok(piTokens.size > 150, `Expected Pi's semantic color tokens, found ${piTokens.size}`);
 	for (const token of piTokens) {
 		const kept = token in ALLOWED_UNDECLARED;
 		assert.ok(
-			declaredColourTokens.has(token) !== kept,
+			declaredColorTokens.has(token) !== kept,
 			kept ? `${token} is allowlisted so theme.css must not set it` : `${token} must be set or allowlisted`,
 		);
 	}
-	for (const token of declaredColourTokens) {
-		assert.ok(piTokens.has(token), `${token} is not a Pi Roam colour token`);
+	for (const token of declaredColorTokens) {
+		assert.ok(piTokens.has(token), `${token} is not a Pi Roam color token`);
 	}
 	for (const [token, reason] of Object.entries(ALLOWED_UNDECLARED)) {
 		assert.ok(reason.length > 10, `${token} needs a reason in the allowlist`);

@@ -99,7 +99,7 @@ function clearAttributes(root: HTMLElement): void {
 }
 
 /**
- * Tells the page's colour watchers (the terminals' `watchTheme`: a MutationObserver on `data-color-scheme`) that the
+ * Tells the page's color watchers (the terminals' `watchTheme`: a MutationObserver on `data-color-scheme`) that the
  * look changed. Present: the attribute is set again to the same value, which is a mutation. Absent (System): a value
  * no light or dark rule matches is added and removed in the same task; the observer still gets its records and reads
  * the final, absent state, and nothing paints the temporary value.
@@ -126,7 +126,7 @@ export function applyLook(root: HTMLElement, values: LookValues): void {
 	notifyColorScheme(root);
 }
 
-/** Removes all three attributes, for when the plugin is off, and tells the page's colour watchers. */
+/** Removes all three attributes, for when the plugin is off, and tells the page's color watchers. */
 export function clearLook(root: HTMLElement): void {
 	clearAttributes(root);
 	notifyColorScheme(root);

@@ -1,6 +1,6 @@
 # Hatchway Theme
 
-Hatchway's look for [Pi Roam](https://pi.dev): seven colour themes, matching start screen scenes and Hatchway's
+Hatchway's look for [Pi Roam](https://pi.dev): seven color themes, matching start screen scenes and Hatchway's
 typefaces, in light and dark. Pi Roam's own look stays one click away.
 
 ![A session in Stillwater, dark, with its changes beside the chat](docs/screenshots/work-stillwater-dark.webp)
@@ -30,7 +30,7 @@ Each person picks their own look. It changes nothing for anyone else on the same
 
 ### At work
 
-The theme colours all of Pi Roam: the sidebar, conversations, code, changes and documents.
+The theme colors all of Pi Roam: the sidebar, conversations, code, changes and documents.
 
 | | |
 | --- | --- |
@@ -138,7 +138,7 @@ instead, and choose **Apply** after each edit. Switch back the same way when you
 | --- | --- |
 | `theme/` | The plugin |
 | `theme/palettes.ts` | The theme names and page attributes the code and stylesheets share |
-| `theme/brand/` | Colours and marks from the brand kit |
+| `theme/brand/` | Colors and marks from the brand kit |
 | `theme/build/` | Scripts that write `theme.css` and `mark.css` |
 | `theme/scenes/`, `theme/fonts/` | Start screen artwork and typefaces |
 

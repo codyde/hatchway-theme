@@ -13,7 +13,7 @@ export type ThemeChoice = PaletteId | typeof ORIGINAL;
 /** The start screen's scene: the theme's own, one of the seven whatever the theme, or none. */
 export type SceneChoice = "match" | PaletteId | "none";
 
-/** Which typefaces: Hatchway's, or Pi Roam's under Hatchway's colours. */
+/** Which typefaces: Hatchway's, or Pi Roam's under Hatchway's colors. */
 export type TypeChoice = "hatchway" | typeof ORIGINAL;
 
 export const DEFAULTS = { theme: "stillwater", scene: "match", type: "hatchway" } as const;

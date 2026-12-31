@@ -1,5 +1,5 @@
 // start.test.tsx: the start screen's stylesheet in a real browser page: the scene follows Pi's effective scheme
-// (explicit light/dark on `:root`, or the device's when the attribute is absent), the screen's flat colour matches the
+// (explicit light/dark on `:root`, or the device's when the attribute is absent), the screen's flat color matches the
 // scene's edge, only the chosen scene image is downloaded, and nothing of the look applies without its attributes.
 // A component test because computed styles and resource loads need a real browser. The markup is drawn directly with
 // the start screen's stable hooks so the plugin's page hold (which sets the person's choices) does not interfere.
@@ -120,7 +120,7 @@ it("draws the dark scene with an explicit dark scheme on a light device", async 
 	assert.ok(!style.backgroundImage.includes(darkStillwater2880), "not the large file on a 1440 screen at 1x");
 	assert.ok(style.backgroundPosition.endsWith("50% 100%"), `anchored bottom: ${style.backgroundPosition}`);
 	assert.ok(style.backgroundSize.includes("cover"), `cover: ${style.backgroundSize}`);
-	assert.equal(style.backgroundColor, "rgb(0, 0, 0)", "the flat colour of the dark image's top edge");
+	assert.equal(style.backgroundColor, "rgb(0, 0, 0)", "the flat color of the dark image's top edge");
 	assert.deepEqual(await requested(frames), [darkStillwater], "only the chosen scene image is downloaded");
 	assert.equal(await decodes(style.backgroundImage), 1920, "the dark scene file decodes");
 });
@@ -141,7 +141,7 @@ it("draws the light scene with an explicit light scheme on a dark device", async
 	assert.deepEqual(await requested(frames), [lightStillwater], "only the chosen scene image is downloaded");
 });
 
-it("draws the scene named by the scene attribute, in its own flat colour", async () => {
+it("draws the scene named by the scene attribute, in its own flat color", async () => {
 	const { el, frames } = await startScreen({
 		scheme: "dark",
 		attrs: {
@@ -218,7 +218,7 @@ it("draws no background and asks for no scene without the look's attributes", as
 	await frames();
 	const style = getComputedStyle(el);
 	assert.equal(style.backgroundImage, "none", "no background from the plugin");
-	assert.equal(style.backgroundColor, "rgba(0, 0, 0, 0)", "no background colour from the plugin");
+	assert.equal(style.backgroundColor, "rgba(0, 0, 0, 0)", "no background color from the plugin");
 	assert.deepEqual(sceneRequests(), [], "no scene image is requested");
 });
 
@@ -239,8 +239,8 @@ it("gives the composer field the opaque canvas face and a clear border", async (
 	document.body.append(face, edge);
 	const style = getComputedStyle(composer);
 	const faceColor = getComputedStyle(face).backgroundColor;
-	assert.equal(style.backgroundColor, faceColor, "the face colour is the canvas token");
-	assert.match(faceColor, /^rgb\(/, `the canvas colour is opaque: ${faceColor}`);
+	assert.equal(style.backgroundColor, faceColor, "the face color is the canvas token");
+	assert.match(faceColor, /^rgb\(/, `the canvas color is opaque: ${faceColor}`);
 	assert.equal(style.backgroundImage, "none", "no translucent fill");
 	assert.equal(
 		style.borderTopColor,

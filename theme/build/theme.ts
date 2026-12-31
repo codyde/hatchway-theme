@@ -1,4 +1,4 @@
-// Builds theme.css: Hatchway's neutrals and seven Passage accents mapped onto Pi Roam's semantic colour tokens.
+// Builds theme.css: Hatchway's neutrals and seven Passage accents mapped onto Pi Roam's semantic color tokens.
 // Plain Node with type stripping, no dependencies: `node theme/build/theme.ts` (or `npm run build:theme`).
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -20,7 +20,7 @@ interface ThemesFile {
 	themes: ThemeEntry[];
 }
 
-interface ControlColours {
+interface ControlColors {
 	accent: string;
 	onAccent: string;
 	hover: string;
@@ -29,7 +29,7 @@ interface ControlColours {
 }
 
 interface ControlsFile {
-	themes: Record<string, Record<Scheme, ControlColours>>;
+	themes: Record<string, Record<Scheme, ControlColors>>;
 }
 
 interface Neutrals {
@@ -45,7 +45,7 @@ interface Neutrals {
 	warning: string;
 }
 
-// The Passages' shared neutrals and status colours, light / dark. Face is the canvas, well the surface (sidebar,
+// The Passages' shared neutrals and status colors, light / dark. Face is the canvas, well the surface (sidebar,
 // insets); line is the quiet divider, edge the control border (strengthened below until it holds 3:1 on its fills).
 const NEUTRALS: Record<Scheme, Neutrals> = {
 	light: {
@@ -91,7 +91,7 @@ const FOCUS_HALO: Record<Scheme, number> = { light: 0.32, dark: 0.48 };
 
 function parseHex(hex: string): Rgb {
 	const clean = hex.trim().replace(/^#/, "");
-	if (!/^[0-9a-fA-F]{6}$/.test(clean)) throw new Error(`Not a six-digit hex colour: ${hex}`);
+	if (!/^[0-9a-fA-F]{6}$/.test(clean)) throw new Error(`Not a six-digit hex color: ${hex}`);
 	return [
 		Number.parseInt(clean.slice(0, 2), 16),
 		Number.parseInt(clean.slice(2, 4), 16),
@@ -138,7 +138,7 @@ function contrast(a: string, b: string): number {
 	return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-// A translucent colour laid over an opaque one, rounded the way the compositor settles it.
+// A translucent color laid over an opaque one, rounded the way the compositor settles it.
 function composite(fg: string, alpha: number, bg: string): string {
 	const top = parseHex(fg);
 	const bottom = parseHex(bg);
@@ -146,11 +146,11 @@ function composite(fg: string, alpha: number, bg: string): string {
 }
 
 interface Adjustment {
-	colour: string;
+	color: string;
 	step: number;
 }
 
-// The smallest step from a brand colour toward `toward` that clears `ratio` on every background. Ties go to the brand.
+// The smallest step from a brand color toward `toward` that clears `ratio` on every background. Ties go to the brand.
 function ensureContrast(
 	start: string,
 	backgrounds: string[],
@@ -159,9 +159,9 @@ function ensureContrast(
 	stepSize: number,
 ): Adjustment {
 	for (let step = 0; step <= 1 + 1e-9; step += stepSize) {
-		const colour = mix(start, toward, Math.min(1, step));
-		if (backgrounds.every((background) => contrast(colour, background) >= ratio)) {
-			return { colour, step: Number(step.toFixed(3)) };
+		const color = mix(start, toward, Math.min(1, step));
+		if (backgrounds.every((background) => contrast(color, background) >= ratio)) {
+			return { color, step: Number(step.toFixed(3)) };
 		}
 	}
 	throw new Error(`No mix of ${start} toward ${toward} reached ${ratio}:1 on every background`);
@@ -195,7 +195,7 @@ function derive(scheme: Scheme): Derived {
 		fillSecondary,
 		fillSecondaryHover,
 		fillSecondaryActive,
-		edgeStrong: edge.colour,
+		edgeStrong: edge.color,
 		edgeStep: edge.step,
 	};
 }
@@ -204,7 +204,7 @@ const DERIVED: Record<Scheme, Derived> = { light: derive("light"), dark: derive(
 
 interface Accent {
 	brand: string;
-	colour: string;
+	color: string;
 	step: number;
 }
 
@@ -236,7 +236,7 @@ function ensureAccent(scheme: Scheme, accentLight: string, accentDark: string): 
 			checks.push(composite(candidate, semanticHover, bg), composite(candidate, semanticActive, bg));
 		}
 		if (checks.every((background) => contrast(candidate, background) >= 4.52)) {
-			return { brand, colour: candidate, step: Number(step.toFixed(2)) };
+			return { brand, color: candidate, step: Number(step.toFixed(2)) };
 		}
 	}
 	throw new Error(`No adjustment of ${brand} in ${scheme} reached 4.5:1`);
@@ -245,18 +245,18 @@ function ensureAccent(scheme: Scheme, accentLight: string, accentDark: string): 
 // Tokens kept from Pi Roam, with the reason they are not themed. The logo marks are Pi Roam's own brand, not
 // Hatchway's; the monochrome mark already flips black / white with Pi's color-scheme.
 export const ALLOWED_UNDECLARED: Record<string, string> = {
-	"--semantic-color-logo-earendil": "Earendil's own mark keeps Pi Roam's colour.",
+	"--semantic-color-logo-earendil": "Earendil's own mark keeps Pi Roam's color.",
 	"--semantic-color-logo-monochrome": "Pi Roam flips its monochrome mark with the color scheme.",
-	"--semantic-color-logo-symbol-1": "Earendil's own mark keeps Pi Roam's colour.",
-	"--semantic-color-logo-symbol-2": "Earendil's own mark keeps Pi Roam's colour.",
-	"--semantic-color-logo-symbol-3": "Earendil's own mark keeps Pi Roam's colour.",
-	"--semantic-color-logo-symbol-4": "Earendil's own mark keeps Pi Roam's colour.",
-	"--semantic-color-logo-wordmark": "Earendil's own wordmark keeps Pi Roam's colour.",
+	"--semantic-color-logo-symbol-1": "Earendil's own mark keeps Pi Roam's color.",
+	"--semantic-color-logo-symbol-2": "Earendil's own mark keeps Pi Roam's color.",
+	"--semantic-color-logo-symbol-3": "Earendil's own mark keeps Pi Roam's color.",
+	"--semantic-color-logo-symbol-4": "Earendil's own mark keeps Pi Roam's color.",
+	"--semantic-color-logo-wordmark": "Earendil's own wordmark keeps Pi Roam's color.",
 };
 
 const color = (name: string): string => `--semantic-color-${name}`;
 
-// Every semantic colour and shadow token Pi Roam declares, in the order the generated sheet lists them.
+// Every semantic color and shadow token Pi Roam declares, in the order the generated sheet lists them.
 const BACKGROUND_TOKENS = [
 	"activity",
 	"backdrop",
@@ -552,8 +552,8 @@ function accentOf(context: Context, id: string, scheme: Scheme): Accent {
 	return accent;
 }
 
-// All tokens the same for every theme, one scheme at a time. Values are final CSS colours (hex, rgb(), transparent).
-function commonColours(context: Context, scheme: Scheme): Map<string, string> {
+// All tokens the same for every theme, one scheme at a time. Values are final CSS colors (hex, rgb(), transparent).
+function commonColors(context: Context, scheme: Scheme): Map<string, string> {
 	const d = DERIVED[scheme];
 	const n = d.neutrals;
 	const values = new Map<string, string>();
@@ -628,13 +628,13 @@ function commonColours(context: Context, scheme: Scheme): Map<string, string> {
 	set("text-on-inverse-fill", n.face);
 	set("text-on-secondary-fill", n.dim);
 
-	// Ten calm chart steps and six sender colours, drawn from brand themes, merged purple, warning and dim.
-	const chart = SHARED_ACCENT_THEMES.map((id) => accentOf(context, id, scheme).colour);
+	// Ten calm chart steps and six sender colors, drawn from brand themes, merged purple, warning and dim.
+	const chart = SHARED_ACCENT_THEMES.map((id) => accentOf(context, id, scheme).color);
 	const chartAll = [...chart, n.merged, n.warning, n.dim];
 	for (const [index, value] of chartAll.entries()) set(`background-fill-data-viz-${(index + 1) * 100}`, value);
 	const senders = ["blue-hour", "stillwater", "undertow", "periapsis", "frost", "warning"] as const;
 	for (const [index, id] of senders.entries()) {
-		set(`text-message-sender-${index + 1}`, id === "warning" ? n.warning : accentOf(context, id, scheme).colour);
+		set(`text-message-sender-${index + 1}`, id === "warning" ? n.warning : accentOf(context, id, scheme).color);
 	}
 
 	return values;
@@ -646,7 +646,7 @@ interface ThemeResult {
 }
 
 // Accent-dependent tokens for one theme in one scheme.
-function themeColours(context: Context, themeId: string, scheme: Scheme): ThemeResult {
+function themeColors(context: Context, themeId: string, scheme: Scheme): ThemeResult {
 	const d = DERIVED[scheme];
 	const n = d.neutrals;
 	const accent = accentOf(context, themeId, scheme);
@@ -658,18 +658,18 @@ function themeColours(context: Context, themeId: string, scheme: Scheme): ThemeR
 	};
 	const tints = SECONDARY_TINT[scheme];
 	const [semanticHover, semanticActive] = GHOST_SEMANTIC[scheme];
-	const link = accent.colour;
-	const accentColour = control.accent.toLowerCase();
-	const hoverColour = control.hover.toLowerCase();
-	const pressedColour = control.pressed.toLowerCase();
-	const focusColour = control.focus.toLowerCase();
+	const link = accent.color;
+	const accentColor = control.accent.toLowerCase();
+	const hoverColor = control.hover.toLowerCase();
+	const pressedColor = control.pressed.toLowerCase();
+	const focusColor = control.focus.toLowerCase();
 
-	set("background-fill-primary", accentColour);
-	set("background-fill-primary-hover", hoverColour);
-	set("background-fill-primary-active", pressedColour);
-	set("background-fill-primary-information", accentColour);
-	set("background-fill-primary-information-hover", hoverColour);
-	set("background-fill-primary-information-active", pressedColour);
+	set("background-fill-primary", accentColor);
+	set("background-fill-primary-hover", hoverColor);
+	set("background-fill-primary-active", pressedColor);
+	set("background-fill-primary-information", accentColor);
+	set("background-fill-primary-information-hover", hoverColor);
+	set("background-fill-primary-information-active", pressedColor);
 
 	set("background-fill-selected", link);
 	set("background-fill-selected-hover", mix(link, n.ink, 0.12));
@@ -682,8 +682,8 @@ function themeColours(context: Context, themeId: string, scheme: Scheme): ThemeR
 	set("background-fill-ghost-information-active", withAlpha(link, semanticActive));
 
 	set("border-information", link);
-	set("focus-ring", focusColour);
-	set("focus-halo", withAlpha(focusColour, FOCUS_HALO[scheme]));
+	set("focus-ring", focusColor);
+	set("focus-halo", withAlpha(focusColor, FOCUS_HALO[scheme]));
 
 	// The controls carry their own onAccent (white on the dark scheme's blue-hour and umbra). Solid semantic and
 	// neutral primary fills follow it: deep tones for light text, the scheme's pastel tones for dark text, each
@@ -752,12 +752,12 @@ function lightDark(light: string, dark: string): string {
 
 export function buildThemeCss(): string {
 	const context = makeContext(loadInputs());
-	const common = { light: commonColours(context, "light"), dark: commonColours(context, "dark") };
+	const common = { light: commonColors(context, "light"), dark: commonColors(context, "dark") };
 	const themeResults: Record<string, Record<Scheme, ThemeResult>> = {};
 	for (const id of PALETTE_IDS) {
 		themeResults[id] = {
-			light: themeColours(context, id, "light"),
-			dark: themeColours(context, id, "dark"),
+			light: themeColors(context, id, "light"),
+			dark: themeColors(context, id, "dark"),
 		};
 	}
 
@@ -803,7 +803,7 @@ export function buildThemeCss(): string {
 	}
 
 	const header = [
-		"/* Hatchway Theme: colours for Pi Roam. Generated by build/theme.ts from brand/themes.json and",
+		"/* Hatchway Theme: colors for Pi Roam. Generated by build/theme.ts from brand/themes.json and",
 		" * brand/controls.json. Do not edit by hand; run `npm run build:theme`.",
 		" *",
 		" * Values that follow the color scheme use light-dark(), so System, forced light, forced dark and a nested",
@@ -815,7 +815,7 @@ export function buildThemeCss(): string {
 		" * Primary fills come from controls.json, with each theme's own onAccent; links, selected states and information",
 		" * follow accentLight / accentDark; negative, positive and warning keep one meaning in every theme. Solid",
 		" * semantic primary fills follow onAccent: deep tones under light text, the scheme's pastel tones under dark text.",
-		" * Charts, code syntax and sender names use one calm set drawn from the brand colours in both schemes.",
+		" * Charts, code syntax and sender names use one calm set drawn from the brand colors in both schemes.",
 		" *",
 		" * Kept from Pi Roam (not themed):",
 		...Object.entries(ALLOWED_UNDECLARED).map(([name, reason]) => ` *   ${name} - ${reason}`),

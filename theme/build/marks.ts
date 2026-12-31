@@ -1,7 +1,7 @@
-// Writes the Hatchway mark in every theme's colours, and the stylesheet that puts it where Pi's mark is drawn:
+// Writes the Hatchway mark in every theme's colors, and the stylesheet that puts it where Pi's mark is drawn:
 // `npm run build:marks`. The brand kit has two drawings: the optical small one is for 16 to 24 px (the sidebar, the title
 // bar), the full one for larger places (the start screen). Paper on dark, ink on light; the hatch alone takes the theme's
-// colour.
+// color.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,7 @@ const DRAWINGS = {
 	small: readFileSync(at("brand/Hatchway-Passage-small-stillwater.svg"), "utf8"),
 };
 
-/** The kit's Stillwater templates name the hatch by this colour. */
+/** The kit's Stillwater templates name the hatch by this color. */
 const TEMPLATE_HATCH = "#f54f05";
 
 function variables(id: string, on: "night" | "paper"): string {
