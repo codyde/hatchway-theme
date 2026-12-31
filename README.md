@@ -3,7 +3,7 @@
 Hatchway's look for [Pi Roam](https://pi.dev): seven colour themes, matching start screen scenes and Hatchway's
 typefaces, in light and dark. Pi Roam's own look stays one click away.
 
-![The start screen in Stillwater, dark](docs/start-screen.png)
+![The start screen in Stillwater, dark](docs/screenshots/stillwater-dark.webp)
 
 ## What you get
 
@@ -13,6 +13,34 @@ typefaces, in light and dark. Pi Roam's own look stays one click away.
 - **Hatchway's mark** in place of Pi's in the sidebar, the title bar and the start screen.
 
 Each person picks their own look. It changes nothing for anyone else on the same Pi.
+
+## Screenshots
+
+### The seven themes
+
+| Theme | Dark | Light |
+| --- | --- | --- |
+| **Blue Hour** | ![Blue Hour, dark](docs/screenshots/blue-hour-dark.webp) | ![Blue Hour, light](docs/screenshots/blue-hour-light.webp) |
+| **Ember** | ![Ember, dark](docs/screenshots/ember-dark.webp) | ![Ember, light](docs/screenshots/ember-light.webp) |
+| **Frost** | ![Frost, dark](docs/screenshots/frost-dark.webp) | ![Frost, light](docs/screenshots/frost-light.webp) |
+| **Periapsis** | ![Periapsis, dark](docs/screenshots/periapsis-dark.webp) | ![Periapsis, light](docs/screenshots/periapsis-light.webp) |
+| **Undertow** | ![Undertow, dark](docs/screenshots/undertow-dark.webp) | ![Undertow, light](docs/screenshots/undertow-light.webp) |
+| **Stillwater** | ![Stillwater, dark](docs/screenshots/stillwater-dark.webp) | ![Stillwater, light](docs/screenshots/stillwater-light.webp) |
+| **Umbra** | ![Umbra, dark](docs/screenshots/umbra-dark.webp) | ![Umbra, light](docs/screenshots/umbra-light.webp) |
+
+### Beyond the start screen
+
+The theme colours the rest of Pi Roam too: the sidebar, documents, buttons, fields and code. This is Stillwater.
+
+| Dark | Light |
+| --- | --- |
+| ![A document in Stillwater, dark](docs/screenshots/document-dark.webp) | ![A document in Stillwater, light](docs/screenshots/document-light.webp) |
+
+### On a phone
+
+| Blue Hour, dark | Periapsis, light | Undertow, dark | Ember, light |
+| --- | --- | --- | --- |
+| ![Blue Hour, dark, on a phone](docs/screenshots/phone-blue-hour-dark.webp) | ![Periapsis, light, on a phone](docs/screenshots/phone-periapsis-light.webp) | ![Undertow, dark, on a phone](docs/screenshots/phone-undertow-dark.webp) | ![Ember, light, on a phone](docs/screenshots/phone-ember-light.webp) |
 
 ## Before you install
 
@@ -53,7 +81,7 @@ To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.2.
 Open your account at the end of the title bar and choose **Hatchway**, or run **Hatchway settings** from the command
 menu (⌘K).
 
-![Hatchway settings](docs/settings.png)
+![Hatchway settings](docs/screenshots/settings.webp)
 
 | Setting | Choices |
 | --- | --- |
@@ -112,6 +140,16 @@ instead, and choose **Apply** after each edit. Switch back the same way when you
 
 `theme.css` and `mark.css` are generated. Change their sources, then run `npm run build:theme` or `npm run build:marks`.
 More rules for working here are in [AGENTS.md](AGENTS.md).
+
+### Screenshots
+
+The pictures above come from the page tests. To take them again, for every theme, into `.shots/`:
+
+```sh
+HATCHWAY_SHOTS=$PWD/.shots HATCHWAY_SHOTS_THEMES=blue-hour,ember,frost,periapsis,undertow,stillwater,umbra dev/page
+```
+
+Then convert the ones you need to WebP in `docs/screenshots/`.
 
 ### Release
 
