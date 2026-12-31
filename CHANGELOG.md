@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Added
+
+- Start screen scenes composed for phones, from the Hatchway brand kit, in all seven themes, light and dark.
+
 ## [0.1.0]
 
 ### Added

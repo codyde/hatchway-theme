@@ -9,6 +9,7 @@ import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import darkStillwater from "../scenes/dark/stillwater.webp?url";
 import darkStillwater2880 from "../scenes/dark/stillwater-2880.webp?url";
+import darkStillwaterPhone from "../scenes/dark/stillwater-phone.webp?url";
 import frostLight from "../scenes/light/frost.webp?url";
 import lightStillwater from "../scenes/light/stillwater.webp?url";
 import lightStillwater2880 from "../scenes/light/stillwater-2880.webp?url";
@@ -17,6 +18,7 @@ import "../start.css";
 type Viewport = { readonly width: number; readonly height: number; readonly phone: boolean };
 const DESKTOP: Viewport = { width: 1440, height: 900, phone: false };
 const LARGE: Viewport = { width: 1700, height: 1000, phone: false };
+const PHONE: Viewport = { width: 402, height: 874, phone: true };
 
 function setRoot(attrs: Readonly<Record<string, string | undefined>>): void {
 	const root = document.documentElement;
@@ -191,6 +193,24 @@ it("uses the 2880px scene on a large screen", async () => {
 	assert.ok(style.backgroundImage.includes(lightStillwater2880), `large screen: ${style.backgroundImage}`);
 	assert.ok(!style.backgroundImage.includes(lightStillwater), "not the 1x file");
 	assert.deepEqual(await requested(frames), [lightStillwater2880], "only the large scene image is downloaded");
+});
+
+it("draws the phone's own scene, without a scrim, on a phone held upright", async () => {
+	const { el, frames } = await startScreen({
+		scheme: "light",
+		viewport: PHONE,
+		attrs: {
+			"data-hatchway-theme": "stillwater",
+			"data-hatchway-scene": "stillwater",
+			"data-color-scheme": "dark",
+		},
+	});
+	const style = getComputedStyle(el);
+	assert.ok(style.backgroundImage.includes(darkStillwaterPhone), `phone scene in ${style.backgroundImage}`);
+	assert.ok(!style.backgroundImage.includes("gradient"), "no scrim over the artwork");
+	assert.equal(style.backgroundSize, "cover");
+	assert.deepEqual(await requested(frames), [darkStillwaterPhone], "only the phone's scene image is downloaded");
+	assert.equal(await decodes(style.backgroundImage), 1320, "the phone scene file decodes");
 });
 
 it("draws no background and asks for no scene without the look's attributes", async () => {

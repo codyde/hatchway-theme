@@ -6,79 +6,94 @@
  *
  * The scene is drawn on the main area while it shows a start screen, Pi's or a project's, anchored bottom centre and covered, so the horizon stays at the
  * bottom. Light is the default; dark follows `:root[data-color-scheme="dark"]` or, with no attribute, the device's
- * `prefers-color-scheme`. Only the matching image is in a computed `background-image`, so just one is downloaded.
+ * `prefers-color-scheme`. A phone held upright draws a composition of its own.
+ * Only the matching image is in a computed `background-image`, so just one is downloaded.
  * Each image sits on the flat colour of its top edge, sampled from the scene files (2880 and 1920 alike).
  */
 
 :root[data-hatchway-scene="blue-hour"] {
 	--hatchway-scene-1x: url("./scenes/light/blue-hour.webp");
 	--hatchway-scene-2x: url("./scenes/light/blue-hour-2880.webp");
+	--hatchway-scene-phone: url("./scenes/light/blue-hour-phone.webp");
 	--hatchway-scene-bg: #f0f6fe;
 }
 :root[data-hatchway-scene="ember"] {
 	--hatchway-scene-1x: url("./scenes/light/ember.webp");
 	--hatchway-scene-2x: url("./scenes/light/ember-2880.webp");
+	--hatchway-scene-phone: url("./scenes/light/ember-phone.webp");
 	--hatchway-scene-bg: #fcf8f5;
 }
 :root[data-hatchway-scene="frost"] {
 	--hatchway-scene-1x: url("./scenes/light/frost.webp");
 	--hatchway-scene-2x: url("./scenes/light/frost-2880.webp");
+	--hatchway-scene-phone: url("./scenes/light/frost-phone.webp");
 	--hatchway-scene-bg: #fefefe;
 }
 :root[data-hatchway-scene="periapsis"] {
 	--hatchway-scene-1x: url("./scenes/light/periapsis.webp");
 	--hatchway-scene-2x: url("./scenes/light/periapsis-2880.webp");
+	--hatchway-scene-phone: url("./scenes/light/periapsis-phone.webp");
 	--hatchway-scene-bg: #fcfbfe;
 }
 :root[data-hatchway-scene="stillwater"] {
 	--hatchway-scene-1x: url("./scenes/light/stillwater.webp");
 	--hatchway-scene-2x: url("./scenes/light/stillwater-2880.webp");
+	--hatchway-scene-phone: url("./scenes/light/stillwater-phone.webp");
 	--hatchway-scene-bg: #fdfbf7;
 }
 :root[data-hatchway-scene="umbra"] {
 	--hatchway-scene-1x: url("./scenes/light/umbra.webp");
 	--hatchway-scene-2x: url("./scenes/light/umbra-2880.webp");
+	--hatchway-scene-phone: url("./scenes/light/umbra-phone.webp");
 	--hatchway-scene-bg: #fefefe;
 }
 :root[data-hatchway-scene="undertow"] {
 	--hatchway-scene-1x: url("./scenes/light/undertow.webp");
 	--hatchway-scene-2x: url("./scenes/light/undertow-2880.webp");
+	--hatchway-scene-phone: url("./scenes/light/undertow-phone.webp");
 	--hatchway-scene-bg: #f7fefc;
 }
 
 :root[data-hatchway-scene="blue-hour"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/blue-hour.webp");
 	--hatchway-scene-2x: url("./scenes/dark/blue-hour-2880.webp");
+	--hatchway-scene-phone: url("./scenes/dark/blue-hour-phone.webp");
 	--hatchway-scene-bg: #010206;
 }
 :root[data-hatchway-scene="ember"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/ember.webp");
 	--hatchway-scene-2x: url("./scenes/dark/ember-2880.webp");
+	--hatchway-scene-phone: url("./scenes/dark/ember-phone.webp");
 	--hatchway-scene-bg: #000000;
 }
 :root[data-hatchway-scene="frost"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/frost.webp");
 	--hatchway-scene-2x: url("./scenes/dark/frost-2880.webp");
+	--hatchway-scene-phone: url("./scenes/dark/frost-phone.webp");
 	--hatchway-scene-bg: #020408;
 }
 :root[data-hatchway-scene="periapsis"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/periapsis.webp");
 	--hatchway-scene-2x: url("./scenes/dark/periapsis-2880.webp");
+	--hatchway-scene-phone: url("./scenes/dark/periapsis-phone.webp");
 	--hatchway-scene-bg: #000002;
 }
 :root[data-hatchway-scene="stillwater"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/stillwater.webp");
 	--hatchway-scene-2x: url("./scenes/dark/stillwater-2880.webp");
+	--hatchway-scene-phone: url("./scenes/dark/stillwater-phone.webp");
 	--hatchway-scene-bg: #000000;
 }
 :root[data-hatchway-scene="umbra"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/umbra.webp");
 	--hatchway-scene-2x: url("./scenes/dark/umbra-2880.webp");
+	--hatchway-scene-phone: url("./scenes/dark/umbra-phone.webp");
 	--hatchway-scene-bg: #000000;
 }
 :root[data-hatchway-scene="undertow"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/undertow.webp");
 	--hatchway-scene-2x: url("./scenes/dark/undertow-2880.webp");
+	--hatchway-scene-phone: url("./scenes/dark/undertow-phone.webp");
 	--hatchway-scene-bg: #000000;
 }
 
@@ -86,36 +101,43 @@
 	:root[data-hatchway-scene="blue-hour"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/blue-hour.webp");
 		--hatchway-scene-2x: url("./scenes/dark/blue-hour-2880.webp");
+		--hatchway-scene-phone: url("./scenes/dark/blue-hour-phone.webp");
 		--hatchway-scene-bg: #010206;
 	}
 	:root[data-hatchway-scene="ember"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/ember.webp");
 		--hatchway-scene-2x: url("./scenes/dark/ember-2880.webp");
+		--hatchway-scene-phone: url("./scenes/dark/ember-phone.webp");
 		--hatchway-scene-bg: #000000;
 	}
 	:root[data-hatchway-scene="frost"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/frost.webp");
 		--hatchway-scene-2x: url("./scenes/dark/frost-2880.webp");
+		--hatchway-scene-phone: url("./scenes/dark/frost-phone.webp");
 		--hatchway-scene-bg: #020408;
 	}
 	:root[data-hatchway-scene="periapsis"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/periapsis.webp");
 		--hatchway-scene-2x: url("./scenes/dark/periapsis-2880.webp");
+		--hatchway-scene-phone: url("./scenes/dark/periapsis-phone.webp");
 		--hatchway-scene-bg: #000002;
 	}
 	:root[data-hatchway-scene="stillwater"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/stillwater.webp");
 		--hatchway-scene-2x: url("./scenes/dark/stillwater-2880.webp");
+		--hatchway-scene-phone: url("./scenes/dark/stillwater-phone.webp");
 		--hatchway-scene-bg: #000000;
 	}
 	:root[data-hatchway-scene="umbra"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/umbra.webp");
 		--hatchway-scene-2x: url("./scenes/dark/umbra-2880.webp");
+		--hatchway-scene-phone: url("./scenes/dark/umbra-phone.webp");
 		--hatchway-scene-bg: #000000;
 	}
 	:root[data-hatchway-scene="undertow"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/undertow.webp");
 		--hatchway-scene-2x: url("./scenes/dark/undertow-2880.webp");
+		--hatchway-scene-phone: url("./scenes/dark/undertow-phone.webp");
 		--hatchway-scene-bg: #000000;
 	}
 }
@@ -147,6 +169,18 @@
 @media (min-width: 1600px), (min-width: 768px) and (min-resolution: 2dppx) {
 	:root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
 		background-image: var(--hatchway-scrim), var(--hatchway-scene-2x);
+	}
+}
+
+/*
+ * A phone held upright gets the brand kit's iPhone composition (1320 × 2868), not a crop of the wide one. No scrim: the
+ * composer is at the top there, over the scene's empty sky, and a scrim in the middle would only fade the artwork.
+ */
+@media (max-width: 600px) and (orientation: portrait) {
+	:root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
+		background-image: var(--hatchway-scene-phone);
+		background-position: center bottom;
+		background-size: cover;
 	}
 }
 
