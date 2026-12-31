@@ -20,11 +20,6 @@ screen and typeface rows wait until a Hatchway theme is chosen again. Turning th
 
 ## Install and update
 
-The repository is private, as the brand's fonts are: the machine's git must be signed in to GitHub.
-
-```sh
-pi-roam plugin install git:github.com/codyde/hatchway-theme
-```
-
-The Plugins page checks for and installs updates. The Hatchway sandbox provider is a separate plugin,
-`hatchway-sandboxes`, in `codyde/hatchway-roam`; neither needs the other.
+The Plugins page installs it from `git:github.com/codyde/hatchway-theme` and offers its updates. The repository is private,
+so git on Pi's machine must be signed in to GitHub. The full setup is in the
+[repository's README](https://github.com/codyde/hatchway-theme#readme).
