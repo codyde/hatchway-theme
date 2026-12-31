@@ -17,7 +17,7 @@ import {
 	TYPE_ATTRIBUTE,
 	type TypeChoice,
 } from "./palettes.ts";
-import { lookPlugin } from "./plugin.ts";
+import { themePlugin } from "./plugin.ts";
 
 /** The person's look: the three choices together. */
 export type LookValues = {
@@ -27,7 +27,7 @@ export type LookValues = {
 };
 
 /** Where the last look is remembered: `localStorage` is the origin's, every plugin's, so the key is the plugin's own. */
-export const REMEMBERED_LOOK = lookPlugin.id("remembered-look");
+export const REMEMBERED_LOOK = themePlugin.id("remembered-look");
 
 /** The palette id of the scene to draw, or `undefined` for none (Pi Roam's own look has no scene either). */
 export function sceneOf(theme: ThemeChoice, scene: SceneChoice): PaletteId | undefined {

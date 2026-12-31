@@ -1,11 +1,11 @@
 // Screenshots of the Hatchway look, for everyone to review: the start screen, a document page (text, buttons, a field
 // and code) and the Hatchway settings section, in each theme and scheme, at 1440x900 and a phone's 390x844. The Node
-// side (look/build/shots.node.ts) opens real Pi Roam pages with this plugin in a real browser and checks the layout
+// side (build/shots.node.ts) opens real Pi Roam pages with this plugin in a real browser and checks the layout
 // numerically; SVG/PNG files go to HATCHWAY_SHOTS.
 //
 // Run it with:
 //
-//   HATCHWAY_SHOTS=/Users/codydearkland/projects/hatchway-roam/.shots npm run test:page
+//   HATCHWAY_SHOTS=/Users/codydearkland/projects/hatchway-theme/.shots npm run test:page
 //
 // Environment:
 //   HATCHWAY_SHOTS          where the PNGs (and layout.json) go; without it the case does nothing.

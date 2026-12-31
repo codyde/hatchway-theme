@@ -1,0 +1,6 @@
+#!/bin/bash
+# The page tests, three files at a time: more browsers starting at once and some quit before they answer. Not in
+# package.json: any change there has Pi ask for a new install of the plugin.
+cd "$(dirname "$0")/.." || exit 1
+exec dev/limit "${1:-120}" node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register \
+	--test --test-timeout=60000 --test-force-exit --test-concurrency=3 "theme/test/*.test.tsx"

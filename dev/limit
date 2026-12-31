@@ -1,0 +1,15 @@
+#!/bin/sh
+# dev/limit <seconds> <command...>: runs the command with this repository's Node, and ends it and everything it started
+# when the time is up (exit 124). Every test, page or server run goes through this: a hung page test never ends by itself.
+export PATH="$HOME/Library/Application Support/Pi/runtime/5d384d0639b4986f419b418bb3c35e82244a4240e8e81b5ee20ff7b8df262ec0/node/bin:$PATH"
+exec python3 - "$@" <<'E'
+import os, signal, subprocess, sys
+seconds, command = float(sys.argv[1]), sys.argv[2:]
+child = subprocess.Popen(command, start_new_session=True, stdin=subprocess.DEVNULL)
+try:
+    sys.exit(child.wait(timeout=seconds))
+except subprocess.TimeoutExpired:
+    print("dev/limit: stopped after %g s: %s" % (seconds, " ".join(command)[:160]), file=sys.stderr, flush=True)
+    os.killpg(child.pid, signal.SIGKILL)
+    sys.exit(124)
+E

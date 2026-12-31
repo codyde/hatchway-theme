@@ -241,7 +241,7 @@ function report(failures: string[], title: string): void {
 	assert.equal(failures.length, 0, `${title}\n${failures.join("\n")}`);
 }
 
-test("theme.css is exactly what look/build/theme.ts writes", () => {
+test("theme.css is exactly what build/theme.ts writes", () => {
 	assert.equal(themeCss, buildThemeCss());
 });
 
@@ -571,7 +571,7 @@ test("fonts.css declares Hatchway Sans and Hatchway Mono II and applies them onl
 		const src = value(face, "src") ?? "";
 		assert.ok(src.includes(`url("./fonts/${file}")`), `${family} ${weight} must point at ./fonts/${file}`);
 		assert.ok(src.includes(`format("${format}")`), `${family} ${weight} must declare format("${format}")`);
-		assert.ok(existsSync(join(lookDir, "fonts", file)), `font file missing: look/fonts/${file}`);
+		assert.ok(existsSync(join(lookDir, "fonts", file)), `font file missing: fonts/${file}`);
 	}
 	// Hatchway Sans ships no italic cut; emphasis relies on synthesis, so the font-synthesis rule must allow it.
 	assert.ok(

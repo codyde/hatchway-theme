@@ -1,4 +1,8 @@
-## [Unreleased]
+## [0.2.0]
+
+### Changed
+
+- Renamed from Hatchway Look to Hatchway Theme (`hatchway-theme`), in a repository of its own. Choices saved under the old name are not carried over: pick your theme again in Hatchway settings.
 
 ### Added
 

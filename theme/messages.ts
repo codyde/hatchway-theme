@@ -1,9 +1,9 @@
 // The look's texts: its settings section, its command and its controls. English only.
 
-import { lookPlugin } from "./plugin.ts";
+import { themePlugin } from "./plugin.ts";
 
 /** The look's messages, by key. */
-export const messages = lookPlugin.messages({
+export const messages = themePlugin.messages({
 	en: {
 		settingsTitle: "Hatchway",
 		settingsCommand: "Hatchway settings",

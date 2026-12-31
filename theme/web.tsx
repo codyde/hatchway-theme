@@ -11,14 +11,14 @@ import "./fonts.css";
 import "./frame.css";
 import "./mark.css";
 import { messages } from "./messages.ts";
-import { lookPlugin } from "./plugin.ts";
+import { themePlugin } from "./plugin.ts";
 import { HATCHWAY_SECTION, LookSettings } from "./settings.tsx";
 import "./start.css";
 import "./theme.css";
 
 /** Hatchway settings: opens the person's own settings at the Hatchway section. */
 export const OpenLookSettings: Command = {
-	id: lookPlugin.id("settings"),
+	id: themePlugin.id("settings"),
 	title: messages.message("settingsCommand"),
 	icon: AutoAwesomeIcon,
 };

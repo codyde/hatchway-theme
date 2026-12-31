@@ -1,4 +1,4 @@
-// Node side of look/test/shots.test.tsx (a `.node.ts` file, so the component test's page calls these functions here).
+// Node side of test/shots.test.tsx (a `.node.ts` file, so the component test's page calls these functions here).
 // It opens real Pi Roam pages with the look plugin in a real browser and saves PNG screenshots of the start screen, a
 // document page and the Hatchway settings section, for the themes and schemes named in the environment, at 1440x900
 // and a phone's 390x844. It also checks the layout numerically: the mark is Hatchway's, the composer inside
