@@ -9,6 +9,9 @@ import { componentPage } from "@earendil-works/pi-roam/v1/testing/component";
 import { waitFor } from "@testing-library/dom";
 import darkStillwater from "../scenes/dark/stillwater.webp?url";
 import darkStillwater2880 from "../scenes/dark/stillwater-2880.webp?url";
+import darkStillwaterDuoInner from "../scenes/dark/stillwater-duo-inner.webp?url";
+import darkStillwaterDuoInnerPortrait from "../scenes/dark/stillwater-duo-inner-portrait.webp?url";
+import darkStillwaterDuoOuter from "../scenes/dark/stillwater-duo-outer.webp?url";
 import darkStillwaterPhone from "../scenes/dark/stillwater-phone.webp?url";
 import frostLight from "../scenes/light/frost.webp?url";
 import lightStillwater from "../scenes/light/stillwater.webp?url";
@@ -212,6 +215,35 @@ it("draws the phone's own scene, without a scrim, on a phone held upright", asyn
 	assert.deepEqual(await requested(frames), [darkStillwaterPhone], "only the phone's scene image is downloaded");
 	assert.equal(await decodes(style.backgroundImage), 1320, "the phone scene file decodes");
 });
+
+for (const { pose, width, height, scene, pixels, scrim } of [
+	{ pose: "closed", width: 466, height: 678, scene: darkStillwaterDuoOuter, pixels: 1398, scrim: false },
+	{ pose: "open", width: 951, height: 669, scene: darkStillwaterDuoInner, pixels: 2670, scrim: true },
+	{
+		pose: "open and upright",
+		width: 669,
+		height: 951,
+		scene: darkStillwaterDuoInnerPortrait,
+		pixels: 1878,
+		scrim: true,
+	},
+])
+	it(`draws the scene made for an iPhone Duo that is ${pose}`, async () => {
+		const { el, frames } = await startScreen({
+			scheme: "light",
+			viewport: { width, height, phone: true },
+			attrs: {
+				"data-hatchway-theme": "stillwater",
+				"data-hatchway-scene": "stillwater",
+				"data-color-scheme": "dark",
+			},
+		});
+		const style = getComputedStyle(el);
+		assert.ok(style.backgroundImage.includes(scene), `its scene in ${style.backgroundImage}`);
+		assert.equal(style.backgroundImage.includes("gradient"), scrim, "a scrim only behind a composer in the middle");
+		assert.deepEqual(await requested(frames), [scene], "only its scene image is downloaded");
+		assert.equal(await decodes(style.backgroundImage), pixels, "the file decodes");
+	});
 
 it("draws no background and asks for no scene without the look's attributes", async () => {
 	const { el, frames } = await startScreen({ scheme: "dark", attrs: {} });

@@ -1,7 +1,7 @@
 # Hatchway Theme
 
 Hatchway's typefaces, seven Passage color themes and start screen scenes for Pi Roam, in light and dark. Pi Roam's
-own look stays one choice away. A phone held upright shows the scenes' own phone compositions.
+own look stays one choice away. A phone held upright shows the scenes' own phone compositions, and so does each screen of an iPhone Duo.
 
 Hatchway's mark stands where Pi's does (the sidebar, the title bar, the start screen), and the start screen leaves out
 the **Show me around** invitation; Home still has the tour.

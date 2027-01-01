@@ -8,7 +8,7 @@ typefaces, in light and dark. Pi Roam's own look stays one click away.
 ## What you get
 
 - **Seven themes**: Blue Hour, Ember, Frost, Periapsis, Undertow, Stillwater (the default) and Umbra.
-- **Start screen scenes**: one for each theme, with separate artwork for phones held upright.
+- **Start screen scenes**: one for each theme, with separate artwork for phones held upright and for each screen of an iPhone Duo.
 - **Typefaces**: Hatchway Sans and Hatchway Mono II.
 - **Hatchway's mark** in place of Pi's in the sidebar, the title bar and the start screen.
 

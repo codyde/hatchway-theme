@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.3.0]
+
+### Added
+
+- Start screen scenes composed for iPhone Duo, from the Hatchway brand kit: closed, open and open upright, in all seven themes, light and dark.
+
 ### Changed
 
 - US spelling in the settings and docs.

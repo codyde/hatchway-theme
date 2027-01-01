@@ -6,7 +6,8 @@
  *
  * The scene is drawn on the main area while it shows a start screen, Pi's or a project's, anchored bottom center and covered, so the horizon stays at the
  * bottom. Light is the default; dark follows `:root[data-color-scheme="dark"]` or, with no attribute, the device's
- * `prefers-color-scheme`. A phone held upright draws a composition of its own.
+ * `prefers-color-scheme`. A phone held upright draws a composition of its own, and so
+ * does each screen of an iPhone Duo.
  * Only the matching image is in a computed `background-image`, so just one is downloaded.
  * Each image sits on the flat color of its top edge, sampled from the scene files (2880 and 1920 alike).
  */
@@ -15,42 +16,63 @@
 	--hatchway-scene-1x: url("./scenes/light/blue-hour.webp");
 	--hatchway-scene-2x: url("./scenes/light/blue-hour-2880.webp");
 	--hatchway-scene-phone: url("./scenes/light/blue-hour-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/light/blue-hour-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/light/blue-hour-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/light/blue-hour-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #f0f6fe;
 }
 :root[data-hatchway-scene="ember"] {
 	--hatchway-scene-1x: url("./scenes/light/ember.webp");
 	--hatchway-scene-2x: url("./scenes/light/ember-2880.webp");
 	--hatchway-scene-phone: url("./scenes/light/ember-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/light/ember-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/light/ember-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/light/ember-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #fcf8f5;
 }
 :root[data-hatchway-scene="frost"] {
 	--hatchway-scene-1x: url("./scenes/light/frost.webp");
 	--hatchway-scene-2x: url("./scenes/light/frost-2880.webp");
 	--hatchway-scene-phone: url("./scenes/light/frost-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/light/frost-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/light/frost-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/light/frost-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #fefefe;
 }
 :root[data-hatchway-scene="periapsis"] {
 	--hatchway-scene-1x: url("./scenes/light/periapsis.webp");
 	--hatchway-scene-2x: url("./scenes/light/periapsis-2880.webp");
 	--hatchway-scene-phone: url("./scenes/light/periapsis-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/light/periapsis-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/light/periapsis-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/light/periapsis-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #fcfbfe;
 }
 :root[data-hatchway-scene="stillwater"] {
 	--hatchway-scene-1x: url("./scenes/light/stillwater.webp");
 	--hatchway-scene-2x: url("./scenes/light/stillwater-2880.webp");
 	--hatchway-scene-phone: url("./scenes/light/stillwater-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/light/stillwater-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/light/stillwater-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/light/stillwater-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #fdfbf7;
 }
 :root[data-hatchway-scene="umbra"] {
 	--hatchway-scene-1x: url("./scenes/light/umbra.webp");
 	--hatchway-scene-2x: url("./scenes/light/umbra-2880.webp");
 	--hatchway-scene-phone: url("./scenes/light/umbra-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/light/umbra-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/light/umbra-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/light/umbra-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #fefefe;
 }
 :root[data-hatchway-scene="undertow"] {
 	--hatchway-scene-1x: url("./scenes/light/undertow.webp");
 	--hatchway-scene-2x: url("./scenes/light/undertow-2880.webp");
 	--hatchway-scene-phone: url("./scenes/light/undertow-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/light/undertow-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/light/undertow-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/light/undertow-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #f7fefc;
 }
 
@@ -58,42 +80,63 @@
 	--hatchway-scene-1x: url("./scenes/dark/blue-hour.webp");
 	--hatchway-scene-2x: url("./scenes/dark/blue-hour-2880.webp");
 	--hatchway-scene-phone: url("./scenes/dark/blue-hour-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/dark/blue-hour-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/dark/blue-hour-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/dark/blue-hour-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #010206;
 }
 :root[data-hatchway-scene="ember"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/ember.webp");
 	--hatchway-scene-2x: url("./scenes/dark/ember-2880.webp");
 	--hatchway-scene-phone: url("./scenes/dark/ember-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/dark/ember-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/dark/ember-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/dark/ember-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #000000;
 }
 :root[data-hatchway-scene="frost"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/frost.webp");
 	--hatchway-scene-2x: url("./scenes/dark/frost-2880.webp");
 	--hatchway-scene-phone: url("./scenes/dark/frost-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/dark/frost-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/dark/frost-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/dark/frost-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #020408;
 }
 :root[data-hatchway-scene="periapsis"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/periapsis.webp");
 	--hatchway-scene-2x: url("./scenes/dark/periapsis-2880.webp");
 	--hatchway-scene-phone: url("./scenes/dark/periapsis-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/dark/periapsis-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/dark/periapsis-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/dark/periapsis-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #000002;
 }
 :root[data-hatchway-scene="stillwater"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/stillwater.webp");
 	--hatchway-scene-2x: url("./scenes/dark/stillwater-2880.webp");
 	--hatchway-scene-phone: url("./scenes/dark/stillwater-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/dark/stillwater-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/dark/stillwater-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/dark/stillwater-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #000000;
 }
 :root[data-hatchway-scene="umbra"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/umbra.webp");
 	--hatchway-scene-2x: url("./scenes/dark/umbra-2880.webp");
 	--hatchway-scene-phone: url("./scenes/dark/umbra-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/dark/umbra-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/dark/umbra-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/dark/umbra-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #000000;
 }
 :root[data-hatchway-scene="undertow"][data-color-scheme="dark"] {
 	--hatchway-scene-1x: url("./scenes/dark/undertow.webp");
 	--hatchway-scene-2x: url("./scenes/dark/undertow-2880.webp");
 	--hatchway-scene-phone: url("./scenes/dark/undertow-phone.webp");
+	--hatchway-scene-duo-outer: url("./scenes/dark/undertow-duo-outer.webp");
+	--hatchway-scene-duo-inner: url("./scenes/dark/undertow-duo-inner.webp");
+	--hatchway-scene-duo-inner-portrait: url("./scenes/dark/undertow-duo-inner-portrait.webp");
 	--hatchway-scene-bg: #000000;
 }
 
@@ -102,42 +145,63 @@
 		--hatchway-scene-1x: url("./scenes/dark/blue-hour.webp");
 		--hatchway-scene-2x: url("./scenes/dark/blue-hour-2880.webp");
 		--hatchway-scene-phone: url("./scenes/dark/blue-hour-phone.webp");
+		--hatchway-scene-duo-outer: url("./scenes/dark/blue-hour-duo-outer.webp");
+		--hatchway-scene-duo-inner: url("./scenes/dark/blue-hour-duo-inner.webp");
+		--hatchway-scene-duo-inner-portrait: url("./scenes/dark/blue-hour-duo-inner-portrait.webp");
 		--hatchway-scene-bg: #010206;
 	}
 	:root[data-hatchway-scene="ember"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/ember.webp");
 		--hatchway-scene-2x: url("./scenes/dark/ember-2880.webp");
 		--hatchway-scene-phone: url("./scenes/dark/ember-phone.webp");
+		--hatchway-scene-duo-outer: url("./scenes/dark/ember-duo-outer.webp");
+		--hatchway-scene-duo-inner: url("./scenes/dark/ember-duo-inner.webp");
+		--hatchway-scene-duo-inner-portrait: url("./scenes/dark/ember-duo-inner-portrait.webp");
 		--hatchway-scene-bg: #000000;
 	}
 	:root[data-hatchway-scene="frost"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/frost.webp");
 		--hatchway-scene-2x: url("./scenes/dark/frost-2880.webp");
 		--hatchway-scene-phone: url("./scenes/dark/frost-phone.webp");
+		--hatchway-scene-duo-outer: url("./scenes/dark/frost-duo-outer.webp");
+		--hatchway-scene-duo-inner: url("./scenes/dark/frost-duo-inner.webp");
+		--hatchway-scene-duo-inner-portrait: url("./scenes/dark/frost-duo-inner-portrait.webp");
 		--hatchway-scene-bg: #020408;
 	}
 	:root[data-hatchway-scene="periapsis"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/periapsis.webp");
 		--hatchway-scene-2x: url("./scenes/dark/periapsis-2880.webp");
 		--hatchway-scene-phone: url("./scenes/dark/periapsis-phone.webp");
+		--hatchway-scene-duo-outer: url("./scenes/dark/periapsis-duo-outer.webp");
+		--hatchway-scene-duo-inner: url("./scenes/dark/periapsis-duo-inner.webp");
+		--hatchway-scene-duo-inner-portrait: url("./scenes/dark/periapsis-duo-inner-portrait.webp");
 		--hatchway-scene-bg: #000002;
 	}
 	:root[data-hatchway-scene="stillwater"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/stillwater.webp");
 		--hatchway-scene-2x: url("./scenes/dark/stillwater-2880.webp");
 		--hatchway-scene-phone: url("./scenes/dark/stillwater-phone.webp");
+		--hatchway-scene-duo-outer: url("./scenes/dark/stillwater-duo-outer.webp");
+		--hatchway-scene-duo-inner: url("./scenes/dark/stillwater-duo-inner.webp");
+		--hatchway-scene-duo-inner-portrait: url("./scenes/dark/stillwater-duo-inner-portrait.webp");
 		--hatchway-scene-bg: #000000;
 	}
 	:root[data-hatchway-scene="umbra"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/umbra.webp");
 		--hatchway-scene-2x: url("./scenes/dark/umbra-2880.webp");
 		--hatchway-scene-phone: url("./scenes/dark/umbra-phone.webp");
+		--hatchway-scene-duo-outer: url("./scenes/dark/umbra-duo-outer.webp");
+		--hatchway-scene-duo-inner: url("./scenes/dark/umbra-duo-inner.webp");
+		--hatchway-scene-duo-inner-portrait: url("./scenes/dark/umbra-duo-inner-portrait.webp");
 		--hatchway-scene-bg: #000000;
 	}
 	:root[data-hatchway-scene="undertow"]:not([data-color-scheme]) {
 		--hatchway-scene-1x: url("./scenes/dark/undertow.webp");
 		--hatchway-scene-2x: url("./scenes/dark/undertow-2880.webp");
 		--hatchway-scene-phone: url("./scenes/dark/undertow-phone.webp");
+		--hatchway-scene-duo-outer: url("./scenes/dark/undertow-duo-outer.webp");
+		--hatchway-scene-duo-inner: url("./scenes/dark/undertow-duo-inner.webp");
+		--hatchway-scene-duo-inner-portrait: url("./scenes/dark/undertow-duo-inner-portrait.webp");
 		--hatchway-scene-bg: #000000;
 	}
 }
@@ -181,6 +245,36 @@
 		background-image: var(--hatchway-scene-phone);
 		background-position: center bottom;
 		background-size: cover;
+	}
+}
+
+/*
+ * iPhone Duo, whose screens are wider for their height than any other phone's: the brand kit has a composition for each.
+ * By shape and size, as a page is told no more: closed (466 × 678), open and upright (669 × 951), and open (951 × 669).
+ * Open, the composer is in the middle, as on a desktop, and keeps the scrim behind it. A tablet of the same shape gets
+ * the same artwork.
+ */
+@media (max-width: 599.98px) and (orientation: portrait) and (min-aspect-ratio: 3 / 5) {
+	:root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
+		background-image: var(--hatchway-scene-duo-outer);
+	}
+}
+@media (min-width: 600px) and (max-width: 767.98px) and (orientation: portrait) {
+	:root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
+		background-image: var(--hatchway-scrim), var(--hatchway-scene-duo-inner-portrait);
+		background-position:
+			center,
+			center bottom;
+		background-size:
+			100% 100%,
+			cover;
+	}
+}
+@media (min-width: 768px) and (max-width: 1100px) and (min-aspect-ratio: 13 / 10) and (max-aspect-ratio: 3 / 2) and (
+		pointer: coarse
+	) {
+	:root[data-hatchway-scene] [data-coding-app] main:has([data-coding-start], [data-coding-project]) {
+		background-image: var(--hatchway-scrim), var(--hatchway-scene-duo-inner);
 	}
 }
 
