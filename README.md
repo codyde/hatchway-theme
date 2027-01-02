@@ -10,7 +10,7 @@ typefaces, in light and dark. Pi Roam's own look stays one click away.
 - **Seven themes**: Blue Hour, Ember, Frost, Periapsis, Undertow, Stillwater (the default) and Umbra.
 - **Start screen scenes**: one for each theme, with separate artwork for phones held upright and for each screen of an iPhone Duo.
 - **Typefaces**: Hatchway Sans and Hatchway Mono II.
-- **Hatchway's mark** in place of Pi's in the sidebar, the title bar and the start screen. Its diamond and door light up in turn while an agent works or something loads.
+- **Hatchway's mark** in place of Pi's in the sidebar, the title bar and the start screen. Its arch, diamond and door light up in turn while an agent works or something loads.
 
 Each person picks their own look. It changes nothing for anyone else on the same Pi.
 
@@ -69,7 +69,7 @@ pi-roam plugin install git:github.com/codyde/hatchway-theme
 
 The theme applies right away, starting with Stillwater. Reload a page that still shows the old look.
 
-To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.5.0`. A pinned install gets no updates.
+To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.5.1`. A pinned install gets no updates.
 
 ## Choose your look
 

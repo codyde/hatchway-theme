@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.5.1]
+
+### Changed
+
+- The working sign's arch lights up in turn with the diamond and the door, in a softer gray, so it no longer outshines them.
+
 ## [0.5.0]
 
 ### Changed

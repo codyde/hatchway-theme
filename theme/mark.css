@@ -32,9 +32,9 @@
 }
 
 /*
- * What shows that something works or loads: the mark's diamond and door light up in turn under its steady arch. The
- * drawing moves by itself (`brand/working-*.svg`), so every sign on the page keeps the same beat. Reduced motion: the
- * whole mark, still.
+ * What shows that something works or loads: the mark's arch, diamond and door light up in turn. The arch, much the
+ * largest, stays softer than the two, so they stand out beside it. The drawing moves by itself (`brand/working-*.svg`),
+ * so every sign on the page keeps the same beat. Reduced motion: the whole mark, still.
  */
 :root[data-hatchway-theme] {
 	--hatchway-sign: var(--hatchway-working);
