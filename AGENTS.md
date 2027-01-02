@@ -1,7 +1,7 @@
 # Working on Hatchway Theme
 
 - Run everything through `dev/limit <seconds> <command>` (Node 26, ends a hung run): `dev/limit 180 npm run check`, `dev/limit 180 npm test`, `dev/page` (the page tests). Never raise a limit and wait: find out why it hung.
-- The plugin is in `theme/`. `theme/palettes.ts` is the contract between stylesheets and code. `theme.css` is generated: run `npm run build:theme`. The marks in `theme/brand/` are copied unchanged from the brand kit (`integration/ios/pixel-hatch/`); `working-*.svg` are the same paths with the working animation.
+- The plugin is in `theme/`. `theme/palettes.ts` is the contract between stylesheets and code. `theme.css` is generated: run `npm run build:theme`. The marks in `theme/brand/` are copied unchanged from the brand kit (`integration/ios/pixel-hatch/`); `working-*.svg`, the working animation's frames, are made from them: run `npm run build:working`.
 - Every CSS rule sits below one of the plugin's attributes on `:root`, so Pi Roam's own look is untouched when the theme is `original` or the plugin is off.
 - Style Pi Roam only through its `--semantic-*` tokens and stable `data-*` hooks, never hashed class names. A missing hook must degrade to nothing.
 - Never kill a process you did not start: no `pkill`, no `killall`.

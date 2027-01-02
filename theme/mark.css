@@ -32,59 +32,82 @@
 }
 
 /*
- * What shows that something works or loads: the mark's arch, diamond and door light up in turn. The arch, much the
- * largest, stays softer than the two, so they stand out beside it. The drawing moves by itself (`brand/working-*.svg`),
- * so every sign on the page keeps the same beat. Reduced motion: the whole mark, still.
+ * What shows that something works or loads: the mark's arch, diamond and door light up one after the other. A strip of
+ * 36 frames (`brand/working-*.svg`, from build/working.ts) is stepped through, as Pi Roam's own sign is. It stands for:
+ * a working agent's dots; a session's three pulsing dots; the ring while a provider's sign-in waits; and, in the middle
+ * of a conversation, a view or a session's frame still loading, for its grey bars. Reduced motion: the whole mark, still.
  */
-:root[data-hatchway-theme] {
-	--hatchway-sign: var(--hatchway-working);
+:root:root[data-hatchway-theme]
+	:is(
+		span[data-working]:empty,
+		[data-session-mark="working"] > span:not([data-working]),
+		[data-provider][data-state="waiting"] output > span[aria-hidden="true"]:empty
+	),
+:root:root[data-hatchway-theme]
+	:is([data-transcript-loading], [data-coding-view-loading], [data-coding-frame-loading])::after {
+	background: var(--hatchway-working) 0 0 / 3600% 100% no-repeat;
+	animation: hatchway-sign 1.8s steps(36, jump-none) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:root[data-hatchway-theme] {
-		--hatchway-sign: var(--hatchway-mark);
+	:root:root[data-hatchway-theme]
+		:is(
+			span[data-working]:empty,
+			[data-session-mark="working"] > span:not([data-working]),
+			[data-provider][data-state="waiting"] output > span[aria-hidden="true"]:empty
+		),
+	:root:root[data-hatchway-theme]
+		:is([data-transcript-loading], [data-coding-view-loading], [data-coding-frame-loading])::after {
+		background: var(--hatchway-mark) center / contain no-repeat;
+		animation: none;
 	}
 }
 
-/* A working agent's sign, in place of Pi's dots. */
-:root[data-hatchway-theme] span[data-working]:empty {
-	background: var(--hatchway-sign) center / contain no-repeat;
-	animation: none;
+@keyframes hatchway-sign {
+	from {
+		background-position-x: 0%;
+	}
+	to {
+		background-position-x: 100%;
+	}
 }
 
-/* The same sign at rest: the chip of a session's subagents. */
+/* The agent's sign at rest: the chip of a session's subagents. */
 :root[data-hatchway-theme] [data-subagents-summary-state="resting"] span[aria-hidden="true"]:empty {
 	background: var(--hatchway-mark) center / contain no-repeat;
 	filter: grayscale(1);
 }
 
-/* A working session's mark where Pi draws three pulsing dots, not the sign above. */
 :root[data-hatchway-theme] [data-session-mark="working"] > span:not([data-working]) {
 	inline-size: 100%;
 	block-size: 100%;
-	background: var(--hatchway-sign) center / contain no-repeat;
 }
 
 :root[data-hatchway-theme] [data-session-mark="working"] > span:not([data-working]) > span {
 	visibility: hidden;
 }
 
-/* Waiting for a model provider's sign-in, in place of a turning ring. */
 :root[data-hatchway-theme] [data-provider][data-state="waiting"] output > span[aria-hidden="true"]:empty {
 	border: 0;
 	border-radius: 0;
-	background: var(--hatchway-sign) center / contain no-repeat;
-	animation: none;
 }
 
-/*
- * A conversation, a view or a session's frame still loading: one sign in the middle, in place of grey bars. It waits a
- * moment, so what loads at once shows none. Small bars that hold the room of a word or a number stay Pi's.
- */
+/* Loading: what loads at once shows no sign. Small bars that hold the room of a word or a number stay Pi's. */
 :root:root[data-hatchway-theme]
 	:is([data-transcript-loading], [data-coding-view-loading], [data-coding-frame-loading]) {
-	background: var(--hatchway-sign) center / 2.5rem no-repeat;
+	position: relative;
+	background: none;
 	animation: hatchway-sign-in 0s 150ms backwards;
+}
+
+:root:root[data-hatchway-theme]
+	:is([data-transcript-loading], [data-coding-view-loading], [data-coding-frame-loading])::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	margin: auto;
 }
 
 :root:root[data-hatchway-theme] :is([data-coding-view-loading], [data-coding-frame-loading]) {

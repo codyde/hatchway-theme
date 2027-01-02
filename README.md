@@ -69,7 +69,7 @@ pi-roam plugin install git:github.com/codyde/hatchway-theme
 
 The theme applies right away, starting with Stillwater. Reload a page that still shows the old look.
 
-To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.5.1`. A pinned install gets no updates.
+To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.5.2`. A pinned install gets no updates.
 
 ## Choose your look
 
@@ -133,7 +133,7 @@ instead, and choose **Apply** after each edit. Switch back the same way when you
 | `theme/build/` | The script that writes `theme.css`, and the screenshot scripts |
 | `theme/scenes/`, `theme/fonts/` | Start screen artwork and typefaces |
 
-`theme.css` is generated. Change its sources, then run `npm run build:theme`.
+`theme.css` and `brand/working-*.svg` are generated. Change their sources, then run `npm run build:theme` or `npm run build:working`.
 More rules for working here are in [AGENTS.md](AGENTS.md).
 
 ### Screenshots

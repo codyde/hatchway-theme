@@ -1,5 +1,5 @@
-// The sign of a working agent in a real Pi Roam page: Hatchway's arch, diamond and door in place of Pi's dots, moving
-// by themselves, still with reduced motion. HATCHWAY_WORKING_SHOTS names a folder for a picture every 150 ms.
+// The sign of a working agent in a real Pi Roam page: Hatchway's arch, diamond and door in place of Pi's dots, one after
+// the other, still with reduced motion. HATCHWAY_WORKING_SHOTS names a folder for a picture every 150 ms.
 
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
@@ -87,7 +87,7 @@ for (const scheme of ["dark", "light"] as const)
 			const loading = await browser.evaluate<{ image: string; bars: string }>(`(() => {
 				document.body.append(window.keptRows);
 				return {
-					image: getComputedStyle(window.keptRows).backgroundImage,
+					image: getComputedStyle(window.keptRows, "::after").backgroundImage,
 					bars: getComputedStyle(window.keptRows.firstElementChild).visibility,
 				};
 			})()`);
@@ -119,7 +119,17 @@ for (const scheme of ["dark", "light"] as const)
 				);
 			const moving = await drawn();
 			assert.match(moving.image, new RegExp(`working-${scheme}`));
-			assert.equal(moving.animation, "none", "Pi's own steps do not move the drawing");
+			assert.equal(moving.animation, "hatchway-sign", "the strip's steps, not Pi's");
+			const seen = new Set<string>();
+			for (let at = 0; at < 6; at++) {
+				seen.add(
+					await browser.evaluate<string>(
+						`getComputedStyle(document.querySelector("${SIGN}")).backgroundPositionX`,
+					),
+				);
+				await new Promise((done) => setTimeout(done, 130));
+			}
+			assert.ok(seen.size > 3, `the sign moves: ${[...seen].join(", ")}`);
 
 			if (out !== undefined) {
 				for (let at = 0; at < 14; at++) {

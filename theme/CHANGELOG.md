@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.5.2]
+
+### Changed
+
+- The working sign's pulse is plain to see at its small size: the arch, the diamond and the door light up strongly one after the other, each dark again before its next turn.
+
 ## [0.5.1]
 
 ### Changed
