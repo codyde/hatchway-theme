@@ -63,8 +63,52 @@ for (const scheme of ["dark", "light"] as const)
 				},
 				context,
 			);
+			// A conversation loads in a moment: the page keeps a copy of its loading rows, where they stood, to look at.
+			await browser.call("Page.addScriptToEvaluateOnNewDocument", {
+				source: `new MutationObserver(() => {
+					const rows = document.querySelector("[data-transcript-loading]");
+					if (rows === null || window.keptRows !== undefined) return;
+					const { left, top, width, height } = rows.getBoundingClientRect();
+					window.keptRows = rows.cloneNode(true);
+					window.keptRows.id = "kept-rows";
+					Object.assign(window.keptRows.style, { position: "fixed", left: left + "px", top: top + "px", width: width + "px", height: height + "px", boxSizing: "border-box" });
+				}).observe(document, { childList: true, subtree: true });`,
+			});
 			await page.open(targetPath([store.pi, session], { kind: "workspace", workspace: session }));
 			await browser.wait(`document.querySelector("[data-message]") !== null`);
+			const out = process.env.HATCHWAY_WORKING_SHOTS;
+			if (out !== undefined) await mkdir(out, { recursive: true });
+
+			assert.equal(
+				await browser.evaluate("window.keptRows !== undefined"),
+				true,
+				"the conversation loaded in sight",
+			);
+			const loading = await browser.evaluate<{ image: string; bars: string }>(`(() => {
+				document.body.append(window.keptRows);
+				return {
+					image: getComputedStyle(window.keptRows).backgroundImage,
+					bars: getComputedStyle(window.keptRows.firstElementChild).visibility,
+				};
+			})()`);
+			assert.match(loading.image, new RegExp(`working-${scheme}`));
+			assert.equal(loading.bars, "hidden", "no grey bars");
+			if (out !== undefined) {
+				await new Promise((done) => setTimeout(done, 400));
+				await browser.screenshot(join(out, `loading-${scheme}.png`));
+			}
+			// Pi's other two signs, with the markup Pi gives them.
+			const others = await browser.evaluate<readonly string[]>(`(() => {
+				window.keptRows.innerHTML =
+					'<span data-session-mark="working"><span><span></span></span></span><div data-provider="x" data-state="waiting"><output><span aria-hidden="true"></span></output></div>';
+				const images = ["[data-session-mark] > span", "output > span"].map(
+					(each) => getComputedStyle(window.keptRows.querySelector(each)).backgroundImage,
+				);
+				window.keptRows.remove();
+				return images;
+			})()`);
+			for (const image of others) assert.match(image, new RegExp(`working-${scheme}`));
+
 			await browser.type("[data-message]", "Wait a little");
 			await browser.enter();
 			await browser.wait(`document.querySelector("${SIGN}") !== null`);
@@ -77,9 +121,7 @@ for (const scheme of ["dark", "light"] as const)
 			assert.match(moving.image, new RegExp(`working-${scheme}`));
 			assert.equal(moving.animation, "none", "Pi's own steps do not move the drawing");
 
-			const out = process.env.HATCHWAY_WORKING_SHOTS;
 			if (out !== undefined) {
-				await mkdir(out, { recursive: true });
 				for (let at = 0; at < 14; at++) {
 					await browser.screenshot(join(out, `${scheme}-${String(at).padStart(2, "0")}.png`));
 					await new Promise((done) => setTimeout(done, 150));

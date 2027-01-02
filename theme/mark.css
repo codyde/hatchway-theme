@@ -32,22 +32,73 @@
 }
 
 /*
- * The sign of a working agent: the mark's diamond and door light up in turn under its steady arch, in place of Pi's dots. The drawing
- * moves by itself (`brand/working-*.svg`), so every sign on the page keeps the same beat. At rest (the chip of a
- * session's subagents) and with reduced motion: the whole mark, still.
+ * What shows that something works or loads: the mark's diamond and door light up in turn under its steady arch. The
+ * drawing moves by itself (`brand/working-*.svg`), so every sign on the page keeps the same beat. Reduced motion: the
+ * whole mark, still.
  */
+:root[data-hatchway-theme] {
+	--hatchway-sign: var(--hatchway-working);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root[data-hatchway-theme] {
+		--hatchway-sign: var(--hatchway-mark);
+	}
+}
+
+/* A working agent's sign, in place of Pi's dots. */
 :root[data-hatchway-theme] span[data-working]:empty {
-	background: var(--hatchway-working) center / contain no-repeat;
+	background: var(--hatchway-sign) center / contain no-repeat;
 	animation: none;
 }
 
+/* The same sign at rest: the chip of a session's subagents. */
 :root[data-hatchway-theme] [data-subagents-summary-state="resting"] span[aria-hidden="true"]:empty {
 	background: var(--hatchway-mark) center / contain no-repeat;
 	filter: grayscale(1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	:root[data-hatchway-theme] span[data-working]:empty {
-		background-image: var(--hatchway-mark);
+/* A working session's mark where Pi draws three pulsing dots, not the sign above. */
+:root[data-hatchway-theme] [data-session-mark="working"] > span:not([data-working]) {
+	inline-size: 100%;
+	block-size: 100%;
+	background: var(--hatchway-sign) center / contain no-repeat;
+}
+
+:root[data-hatchway-theme] [data-session-mark="working"] > span:not([data-working]) > span {
+	visibility: hidden;
+}
+
+/* Waiting for a model provider's sign-in, in place of a turning ring. */
+:root[data-hatchway-theme] [data-provider][data-state="waiting"] output > span[aria-hidden="true"]:empty {
+	border: 0;
+	border-radius: 0;
+	background: var(--hatchway-sign) center / contain no-repeat;
+	animation: none;
+}
+
+/*
+ * A conversation, a view or a session's frame still loading: one sign in the middle, in place of grey bars. It waits a
+ * moment, so what loads at once shows none. Small bars that hold the room of a word or a number stay Pi's.
+ */
+:root:root[data-hatchway-theme]
+	:is([data-transcript-loading], [data-coding-view-loading], [data-coding-frame-loading]) {
+	background: var(--hatchway-sign) center / 2.5rem no-repeat;
+	animation: hatchway-sign-in 0s 150ms backwards;
+}
+
+:root:root[data-hatchway-theme] :is([data-coding-view-loading], [data-coding-frame-loading]) {
+	display: block;
+	flex: 1;
+	min-block-size: 5rem;
+}
+
+:root[data-hatchway-theme] [data-transcript-loading] > * {
+	visibility: hidden;
+}
+
+@keyframes hatchway-sign-in {
+	from {
+		opacity: 0;
 	}
 }

@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.5.0]
+
+### Changed
+
+- Hatchway's working sign also shows while a conversation or a view loads, while a provider's sign-in waits, and on a session's mark, in place of Pi's grey bars, ring and dots.
+
 ## [0.4.0]
 
 ### Changed
