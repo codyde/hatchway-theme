@@ -69,7 +69,7 @@ pi-roam plugin install git:github.com/codyde/hatchway-theme
 
 The theme applies right away, starting with Stillwater. Reload a page that still shows the old look.
 
-To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.5.2`. A pinned install gets no updates.
+To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.5.3`. A pinned install gets no updates.
 
 ## Choose your look
 

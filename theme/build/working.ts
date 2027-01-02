@@ -5,23 +5,23 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /** The strip's frames, one round of the three parts. `mark.css` has the same number. */
-const FRAMES = 36;
+const FRAMES = 45;
 /** The square of the mark's drawing that a frame shows. */
 const VIEW = { x: 6, y: 4, size: 88 };
-/** The parts in the order they light up, with their opacity at rest and lit. The arch, much the largest, stays softer. */
+/**
+ * The parts in the order they light up, with their opacity at rest and lit. The arch is the mark's own and, much the
+ * largest, stays gray, so the two colors are the bright moments. The diamond and the door are drawn larger and with
+ * straight edges: the mark's stepped ones blur at 16 px.
+ */
 const PARTS = [
-	{ id: "Passage", rest: 0.2, lit: 0.85 },
-	{ id: "Crown", rest: 0.2, lit: 1 },
-	{ id: "Door", rest: 0.2, lit: 1 },
+	{ id: "Passage", rest: 0.3, lit: 0.6, drawing: undefined },
+	{ id: "Crown", rest: 0.2, lit: 1, drawing: "M50 34 72 47 50 60 28 47Z" },
+	{ id: "Door", rest: 0.2, lit: 1, drawing: "M72 53 51 65.5V92L72 79.5Z" },
 ] as const;
 
-/**
- * How lit a part is at `turn` of the round, 0 to 1: up at once, held, and down by the time the next part is up. A
- * slower fade leaves all three half lit, and at 16 px nothing seems to move.
- */
+/** How lit a part is at `turn` of the round: an even swell with no hold, so one part rises as the last one falls. */
 function light(turn: number): number {
-	const at = turn - Math.floor(turn);
-	return at < 0.06 ? at / 0.06 : at < 0.24 ? 1 : at < 0.42 ? 1 - (at - 0.24) / 0.18 : 0;
+	return (1 - Math.cos(turn * 2 * Math.PI)) / 2;
 }
 
 const at = (path: string) => fileURLToPath(new URL(`../brand/${path}`, import.meta.url));
@@ -29,10 +29,11 @@ const at = (path: string) => fileURLToPath(new URL(`../brand/${path}`, import.me
 for (const scheme of ["light", "dark"] as const) {
 	const mark = readFileSync(at(`mark-${scheme}.svg`), "utf8");
 	const ink = /<g [^>]*fill="([^"]+)"/.exec(mark)?.[1];
-	const parts = PARTS.map(({ id }) => {
+	const parts = PARTS.map(({ id, drawing }) => {
 		const path = new RegExp(`<path id="${id}"[^>]*/>`).exec(mark)?.[0];
 		if (path === undefined || ink === undefined) throw new Error(`no ${id} in mark-${scheme}.svg`);
-		return path.includes("fill=") ? path : path.replace("<path ", `<path fill="${ink}" `);
+		const drawn = drawing === undefined ? path : path.replace(/ d="[^"]+"/, ` d="${drawing}"`);
+		return drawn.includes("fill=") ? drawn : drawn.replace("<path ", `<path fill="${ink}" `);
 	});
 	const frames = Array.from({ length: FRAMES }, (_, frame) =>
 		PARTS.map(({ id, rest, lit }, part) => {

@@ -1,6 +1,6 @@
 {
 	"name": "hatchway-theme",
-	"version": "0.5.2",
+	"version": "0.5.3",
 	"private": true,
 	"description": "Hatchway's type, seven Passage themes and start screen scenes for Pi Roam, in light and dark. Pi Roam's own look stays one choice away.",
 	"keywords": [

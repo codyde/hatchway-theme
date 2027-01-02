@@ -32,8 +32,8 @@
 }
 
 /*
- * What shows that something works or loads: the mark's arch, diamond and door light up one after the other. A strip of
- * 36 frames (`brand/working-*.svg`, from build/working.ts) is stepped through, as Pi Roam's own sign is. It stands for:
+ * What shows that something works or loads: the mark's arch, diamond and door light up in a rolling turn. A strip of 45
+ * frames (`brand/working-*.svg`, from build/working.ts) is stepped through, as Pi Roam's own sign is. It stands for:
  * a working agent's dots; a session's three pulsing dots; the ring while a provider's sign-in waits; and, in the middle
  * of a conversation, a view or a session's frame still loading, for its grey bars. Reduced motion: the whole mark, still.
  */
@@ -45,8 +45,8 @@
 	),
 :root:root[data-hatchway-theme]
 	:is([data-transcript-loading], [data-coding-view-loading], [data-coding-frame-loading])::after {
-	background: var(--hatchway-working) 0 0 / 3600% 100% no-repeat;
-	animation: hatchway-sign 1.8s steps(36, jump-none) infinite;
+	background: var(--hatchway-working) 0 0 / 4500% 100% no-repeat;
+	animation: hatchway-sign 1.5s steps(45, jump-none) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

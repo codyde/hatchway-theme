@@ -1,43 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2304" height="64" viewBox="6 4 3168 88">
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="64" viewBox="6 4 3960 88">
   <defs>
     <path fill="#f8f7f5" id="Passage" d="M8 82V48a42 42 0 0 1 84 0v34L76 72.76V48a26 26 0 0 0-52 0v24.76Z"/>
-    <path id="Crown" fill="#4d9abf" d="M47.9 40H52.1V42.4H56.3V44.8H60.5V47.3H64.8V49.8H69V52.2H64.8V54.7H60.5V57.2H56.3V59.6H52.1V62H47.9V59.6H43.7V57.2H39.5V54.7H35.2V52.2H31V49.8H35.2V47.3H39.5V44.8H43.7V42.4H47.9Z"/>
-    <path id="Door" fill="#f58a28" d="M69 57H64.8V59.5H60.5V62H56.3V64.4H53.2V66.8H50V90H53.2V87.6H56.3V85.2H60.5V82.7H64.8V80.2H69Z"/>
+    <path id="Crown" fill="#4d9abf" d="M50 34 72 47 50 60 28 47Z"/>
+    <path id="Door" fill="#f58a28" d="M72 53 51 65.5V92L72 79.5Z"/>
   </defs>
-  <use href="#Passage" x="0" opacity="0.2"/><use href="#Crown" x="0" opacity="0.2"/><use href="#Door" x="0" opacity="0.585"/>
-  <use href="#Passage" x="88" opacity="0.501"/><use href="#Crown" x="88" opacity="0.2"/><use href="#Door" x="88" opacity="0.462"/>
-  <use href="#Passage" x="176" opacity="0.802"/><use href="#Crown" x="176" opacity="0.2"/><use href="#Door" x="176" opacity="0.338"/>
-  <use href="#Passage" x="264" opacity="0.85"/><use href="#Crown" x="264" opacity="0.2"/><use href="#Door" x="264" opacity="0.215"/>
-  <use href="#Passage" x="352" opacity="0.85"/><use href="#Crown" x="352" opacity="0.2"/><use href="#Door" x="352" opacity="0.2"/>
-  <use href="#Passage" x="440" opacity="0.85"/><use href="#Crown" x="440" opacity="0.2"/><use href="#Door" x="440" opacity="0.2"/>
-  <use href="#Passage" x="528" opacity="0.85"/><use href="#Crown" x="528" opacity="0.2"/><use href="#Door" x="528" opacity="0.2"/>
-  <use href="#Passage" x="616" opacity="0.85"/><use href="#Crown" x="616" opacity="0.2"/><use href="#Door" x="616" opacity="0.2"/>
-  <use href="#Passage" x="704" opacity="0.85"/><use href="#Crown" x="704" opacity="0.2"/><use href="#Door" x="704" opacity="0.2"/>
-  <use href="#Passage" x="792" opacity="0.814"/><use href="#Crown" x="792" opacity="0.2"/><use href="#Door" x="792" opacity="0.2"/>
-  <use href="#Passage" x="880" opacity="0.714"/><use href="#Crown" x="880" opacity="0.2"/><use href="#Door" x="880" opacity="0.2"/>
-  <use href="#Passage" x="968" opacity="0.613"/><use href="#Crown" x="968" opacity="0.2"/><use href="#Door" x="968" opacity="0.2"/>
-  <use href="#Passage" x="1056" opacity="0.513"/><use href="#Crown" x="1056" opacity="0.2"/><use href="#Door" x="1056" opacity="0.2"/>
-  <use href="#Passage" x="1144" opacity="0.413"/><use href="#Crown" x="1144" opacity="0.57"/><use href="#Door" x="1144" opacity="0.2"/>
-  <use href="#Passage" x="1232" opacity="0.312"/><use href="#Crown" x="1232" opacity="0.941"/><use href="#Door" x="1232" opacity="0.2"/>
-  <use href="#Passage" x="1320" opacity="0.212"/><use href="#Crown" x="1320" opacity="1"/><use href="#Door" x="1320" opacity="0.2"/>
-  <use href="#Passage" x="1408" opacity="0.2"/><use href="#Crown" x="1408" opacity="1"/><use href="#Door" x="1408" opacity="0.2"/>
-  <use href="#Passage" x="1496" opacity="0.2"/><use href="#Crown" x="1496" opacity="1"/><use href="#Door" x="1496" opacity="0.2"/>
-  <use href="#Passage" x="1584" opacity="0.2"/><use href="#Crown" x="1584" opacity="1"/><use href="#Door" x="1584" opacity="0.2"/>
-  <use href="#Passage" x="1672" opacity="0.2"/><use href="#Crown" x="1672" opacity="1"/><use href="#Door" x="1672" opacity="0.2"/>
-  <use href="#Passage" x="1760" opacity="0.2"/><use href="#Crown" x="1760" opacity="1"/><use href="#Door" x="1760" opacity="0.2"/>
-  <use href="#Passage" x="1848" opacity="0.2"/><use href="#Crown" x="1848" opacity="0.956"/><use href="#Door" x="1848" opacity="0.2"/>
-  <use href="#Passage" x="1936" opacity="0.2"/><use href="#Crown" x="1936" opacity="0.832"/><use href="#Door" x="1936" opacity="0.2"/>
-  <use href="#Passage" x="2024" opacity="0.2"/><use href="#Crown" x="2024" opacity="0.709"/><use href="#Door" x="2024" opacity="0.2"/>
-  <use href="#Passage" x="2112" opacity="0.2"/><use href="#Crown" x="2112" opacity="0.585"/><use href="#Door" x="2112" opacity="0.2"/>
-  <use href="#Passage" x="2200" opacity="0.2"/><use href="#Crown" x="2200" opacity="0.462"/><use href="#Door" x="2200" opacity="0.57"/>
-  <use href="#Passage" x="2288" opacity="0.2"/><use href="#Crown" x="2288" opacity="0.338"/><use href="#Door" x="2288" opacity="0.941"/>
-  <use href="#Passage" x="2376" opacity="0.2"/><use href="#Crown" x="2376" opacity="0.215"/><use href="#Door" x="2376" opacity="1"/>
-  <use href="#Passage" x="2464" opacity="0.2"/><use href="#Crown" x="2464" opacity="0.2"/><use href="#Door" x="2464" opacity="1"/>
-  <use href="#Passage" x="2552" opacity="0.2"/><use href="#Crown" x="2552" opacity="0.2"/><use href="#Door" x="2552" opacity="1"/>
-  <use href="#Passage" x="2640" opacity="0.2"/><use href="#Crown" x="2640" opacity="0.2"/><use href="#Door" x="2640" opacity="1"/>
-  <use href="#Passage" x="2728" opacity="0.2"/><use href="#Crown" x="2728" opacity="0.2"/><use href="#Door" x="2728" opacity="1"/>
-  <use href="#Passage" x="2816" opacity="0.2"/><use href="#Crown" x="2816" opacity="0.2"/><use href="#Door" x="2816" opacity="1"/>
-  <use href="#Passage" x="2904" opacity="0.2"/><use href="#Crown" x="2904" opacity="0.2"/><use href="#Door" x="2904" opacity="0.956"/>
-  <use href="#Passage" x="2992" opacity="0.2"/><use href="#Crown" x="2992" opacity="0.2"/><use href="#Door" x="2992" opacity="0.832"/>
-  <use href="#Passage" x="3080" opacity="0.2"/><use href="#Crown" x="3080" opacity="0.2"/><use href="#Door" x="3080" opacity="0.709"/>
+  <use href="#Passage" x="0" opacity="0.3"/><use href="#Crown" x="0" opacity="0.8"/><use href="#Door" x="0" opacity="0.8"/>
+  <use href="#Passage" x="88" opacity="0.301"/><use href="#Crown" x="88" opacity="0.75"/><use href="#Door" x="88" opacity="0.846"/>
+  <use href="#Passage" x="176" opacity="0.306"/><use href="#Crown" x="176" opacity="0.697"/><use href="#Door" x="176" opacity="0.888"/>
+  <use href="#Passage" x="264" opacity="0.313"/><use href="#Crown" x="264" opacity="0.642"/><use href="#Door" x="264" opacity="0.924"/>
+  <use href="#Passage" x="352" opacity="0.323"/><use href="#Crown" x="352" opacity="0.586"/><use href="#Door" x="352" opacity="0.953"/>
+  <use href="#Passage" x="440" opacity="0.335"/><use href="#Crown" x="440" opacity="0.531"/><use href="#Door" x="440" opacity="0.976"/>
+  <use href="#Passage" x="528" opacity="0.35"/><use href="#Crown" x="528" opacity="0.476"/><use href="#Door" x="528" opacity="0.991"/>
+  <use href="#Passage" x="616" opacity="0.366"/><use href="#Crown" x="616" opacity="0.425"/><use href="#Door" x="616" opacity="0.999"/>
+  <use href="#Passage" x="704" opacity="0.384"/><use href="#Crown" x="704" opacity="0.376"/><use href="#Door" x="704" opacity="0.999"/>
+  <use href="#Passage" x="792" opacity="0.404"/><use href="#Crown" x="792" opacity="0.332"/><use href="#Door" x="792" opacity="0.991"/>
+  <use href="#Passage" x="880" opacity="0.424"/><use href="#Crown" x="880" opacity="0.294"/><use href="#Door" x="880" opacity="0.976"/>
+  <use href="#Passage" x="968" opacity="0.445"/><use href="#Crown" x="968" opacity="0.261"/><use href="#Door" x="968" opacity="0.953"/>
+  <use href="#Passage" x="1056" opacity="0.466"/><use href="#Crown" x="1056" opacity="0.235"/><use href="#Door" x="1056" opacity="0.924"/>
+  <use href="#Passage" x="1144" opacity="0.486"/><use href="#Crown" x="1144" opacity="0.215"/><use href="#Door" x="1144" opacity="0.888"/>
+  <use href="#Passage" x="1232" opacity="0.506"/><use href="#Crown" x="1232" opacity="0.204"/><use href="#Door" x="1232" opacity="0.846"/>
+  <use href="#Passage" x="1320" opacity="0.525"/><use href="#Crown" x="1320" opacity="0.2"/><use href="#Door" x="1320" opacity="0.8"/>
+  <use href="#Passage" x="1408" opacity="0.542"/><use href="#Crown" x="1408" opacity="0.204"/><use href="#Door" x="1408" opacity="0.75"/>
+  <use href="#Passage" x="1496" opacity="0.558"/><use href="#Crown" x="1496" opacity="0.215"/><use href="#Door" x="1496" opacity="0.697"/>
+  <use href="#Passage" x="1584" opacity="0.571"/><use href="#Crown" x="1584" opacity="0.235"/><use href="#Door" x="1584" opacity="0.642"/>
+  <use href="#Passage" x="1672" opacity="0.582"/><use href="#Crown" x="1672" opacity="0.261"/><use href="#Door" x="1672" opacity="0.586"/>
+  <use href="#Passage" x="1760" opacity="0.591"/><use href="#Crown" x="1760" opacity="0.294"/><use href="#Door" x="1760" opacity="0.531"/>
+  <use href="#Passage" x="1848" opacity="0.597"/><use href="#Crown" x="1848" opacity="0.332"/><use href="#Door" x="1848" opacity="0.476"/>
+  <use href="#Passage" x="1936" opacity="0.6"/><use href="#Crown" x="1936" opacity="0.376"/><use href="#Door" x="1936" opacity="0.425"/>
+  <use href="#Passage" x="2024" opacity="0.6"/><use href="#Crown" x="2024" opacity="0.425"/><use href="#Door" x="2024" opacity="0.376"/>
+  <use href="#Passage" x="2112" opacity="0.597"/><use href="#Crown" x="2112" opacity="0.476"/><use href="#Door" x="2112" opacity="0.332"/>
+  <use href="#Passage" x="2200" opacity="0.591"/><use href="#Crown" x="2200" opacity="0.531"/><use href="#Door" x="2200" opacity="0.294"/>
+  <use href="#Passage" x="2288" opacity="0.582"/><use href="#Crown" x="2288" opacity="0.586"/><use href="#Door" x="2288" opacity="0.261"/>
+  <use href="#Passage" x="2376" opacity="0.571"/><use href="#Crown" x="2376" opacity="0.642"/><use href="#Door" x="2376" opacity="0.235"/>
+  <use href="#Passage" x="2464" opacity="0.558"/><use href="#Crown" x="2464" opacity="0.697"/><use href="#Door" x="2464" opacity="0.215"/>
+  <use href="#Passage" x="2552" opacity="0.542"/><use href="#Crown" x="2552" opacity="0.75"/><use href="#Door" x="2552" opacity="0.204"/>
+  <use href="#Passage" x="2640" opacity="0.525"/><use href="#Crown" x="2640" opacity="0.8"/><use href="#Door" x="2640" opacity="0.2"/>
+  <use href="#Passage" x="2728" opacity="0.506"/><use href="#Crown" x="2728" opacity="0.846"/><use href="#Door" x="2728" opacity="0.204"/>
+  <use href="#Passage" x="2816" opacity="0.486"/><use href="#Crown" x="2816" opacity="0.888"/><use href="#Door" x="2816" opacity="0.215"/>
+  <use href="#Passage" x="2904" opacity="0.466"/><use href="#Crown" x="2904" opacity="0.924"/><use href="#Door" x="2904" opacity="0.235"/>
+  <use href="#Passage" x="2992" opacity="0.445"/><use href="#Crown" x="2992" opacity="0.953"/><use href="#Door" x="2992" opacity="0.261"/>
+  <use href="#Passage" x="3080" opacity="0.424"/><use href="#Crown" x="3080" opacity="0.976"/><use href="#Door" x="3080" opacity="0.294"/>
+  <use href="#Passage" x="3168" opacity="0.404"/><use href="#Crown" x="3168" opacity="0.991"/><use href="#Door" x="3168" opacity="0.332"/>
+  <use href="#Passage" x="3256" opacity="0.384"/><use href="#Crown" x="3256" opacity="0.999"/><use href="#Door" x="3256" opacity="0.376"/>
+  <use href="#Passage" x="3344" opacity="0.366"/><use href="#Crown" x="3344" opacity="0.999"/><use href="#Door" x="3344" opacity="0.425"/>
+  <use href="#Passage" x="3432" opacity="0.35"/><use href="#Crown" x="3432" opacity="0.991"/><use href="#Door" x="3432" opacity="0.476"/>
+  <use href="#Passage" x="3520" opacity="0.335"/><use href="#Crown" x="3520" opacity="0.976"/><use href="#Door" x="3520" opacity="0.531"/>
+  <use href="#Passage" x="3608" opacity="0.323"/><use href="#Crown" x="3608" opacity="0.953"/><use href="#Door" x="3608" opacity="0.586"/>
+  <use href="#Passage" x="3696" opacity="0.313"/><use href="#Crown" x="3696" opacity="0.924"/><use href="#Door" x="3696" opacity="0.642"/>
+  <use href="#Passage" x="3784" opacity="0.306"/><use href="#Crown" x="3784" opacity="0.888"/><use href="#Door" x="3784" opacity="0.697"/>
+  <use href="#Passage" x="3872" opacity="0.301"/><use href="#Crown" x="3872" opacity="0.846"/><use href="#Door" x="3872" opacity="0.75"/>
 </svg>

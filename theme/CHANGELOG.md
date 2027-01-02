@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.5.3]
+
+### Changed
+
+- The working sign rolls without a pause: as one part fades the next already brightens, and the door hands back to the arch. The arch stays gray, and the diamond and the door are larger and simpler, to read at small sizes.
+
 ## [0.5.2]
 
 ### Changed
