@@ -10,7 +10,7 @@ typefaces, in light and dark. Pi Roam's own look stays one click away.
 - **Seven themes**: Blue Hour, Ember, Frost, Periapsis, Undertow, Stillwater (the default) and Umbra.
 - **Start screen scenes**: one for each theme, with separate artwork for phones held upright and for each screen of an iPhone Duo.
 - **Typefaces**: Hatchway Sans and Hatchway Mono II.
-- **Hatchway's mark** in place of Pi's in the sidebar, the title bar and the start screen.
+- **Hatchway's mark** in place of Pi's in the sidebar, the title bar and the start screen. Its diamond and door light up in turn while an agent works.
 
 Each person picks their own look. It changes nothing for anyone else on the same Pi.
 
@@ -69,7 +69,7 @@ pi-roam plugin install git:github.com/codyde/hatchway-theme
 
 The theme applies right away, starting with Stillwater. Reload a page that still shows the old look.
 
-To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.2.0`. A pinned install gets no updates.
+To stay on one release, add its tag: `git:github.com/codyde/hatchway-theme@v0.4.0`. A pinned install gets no updates.
 
 ## Choose your look
 
@@ -130,10 +130,10 @@ instead, and choose **Apply** after each edit. Switch back the same way when you
 | `theme/` | The plugin |
 | `theme/palettes.ts` | The theme names and page attributes the code and stylesheets share |
 | `theme/brand/` | Colors and marks from the brand kit |
-| `theme/build/` | Scripts that write `theme.css` and `mark.css` |
+| `theme/build/` | The script that writes `theme.css`, and the screenshot scripts |
 | `theme/scenes/`, `theme/fonts/` | Start screen artwork and typefaces |
 
-`theme.css` and `mark.css` are generated. Change their sources, then run `npm run build:theme` or `npm run build:marks`.
+`theme.css` is generated. Change its sources, then run `npm run build:theme`.
 More rules for working here are in [AGENTS.md](AGENTS.md).
 
 ### Screenshots

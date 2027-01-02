@@ -1,6 +1,6 @@
 {
 	"name": "hatchway-theme",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"private": true,
 	"description": "Hatchway's type, seven Passage themes and start screen scenes for Pi Roam, in light and dark. Pi Roam's own look stays one choice away.",
 	"keywords": [
@@ -28,7 +28,6 @@
 		"typescript": "7.1.1-rc"
 	},
 	"scripts": {
-		"build:marks": "node theme/build/marks.ts && biome format --write theme/mark.css",
 		"build:theme": "node theme/build/theme.ts",
 		"format": "biome check --write .",
 		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",

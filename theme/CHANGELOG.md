@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+## [0.4.0]
+
+### Changed
+
+- Hatchway's mark is now Pixel Hatch, from the brand kit: a stepped teal diamond and an amber door in the arch. Its colors are the same in every theme.
+- While an agent works, the mark's diamond and door light up in turn under its steady arch, in place of Pi's dots. With reduced motion the mark stays still.
+
 ## [0.3.0]
 
 ### Added
